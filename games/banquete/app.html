@@ -217,6 +217,31 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 @media (min-width:768px) and (min-aspect-ratio:4/5){
   html,body{background:#090403 url('assets/bg-desktop.jpg') center center / cover no-repeat fixed!important;}
 }
+
+/* v0.25: CTA narrativo legible incluso en las pantallas con stickers gráficos. */
+.ds025-ending-button,
+#nextRound.ds025-ending-button,
+#primary.ds025-ending-button,
+.overlay.is-result #primary.ds025-ending-button,
+.overlay.ds-result-mode #primary.ds025-ending-button {
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  width:78cqw!important;max-width:90%!important;height:14cqw!important;min-height:44px!important;
+  margin:0 auto!important;padding:0 3cqw!important;
+  background:#310c08!important;background-image:linear-gradient(180deg,#64200f,#220907 65%,#41140b)!important;
+  border:2px solid #f1bd62!important;border-radius:10px!important;
+  box-shadow:inset 0 0 0 2px #8d4e22,0 0 15px #e6a14c77!important;
+  color:#ffe2a3!important;-webkit-text-fill-color:#ffe2a3!important;
+  font-family:Georgia,'Times New Roman',serif!important;font-size:4.2cqw!important;
+  font-weight:800!important;line-height:1.1!important;letter-spacing:.03em!important;
+  text-shadow:0 1px 3px #100300!important;text-align:center!important;
+  opacity:1!important;visibility:visible!important;overflow:visible!important;
+  position:relative!important;z-index:11!important;
+  filter:none!important;animation:ds025EndingPulse 2.3s ease-in-out infinite!important;
+  cursor:pointer!important;touch-action:manipulation!important;
+}
+@keyframes ds025EndingPulse {0%,100%{box-shadow:inset 0 0 0 2px #8d4e22,0 0 12px #e6a14c70}50%{box-shadow:inset 0 0 0 2px #b97933,0 0 24px #ffd27bce}}
+.ds025-ending-button:active{filter:brightness(1.2)!important;}
+
 </style>
 </head>
 <body>
@@ -349,7 +374,7 @@ a la olla en el mismo orden.</p>
   primary.textContent=button;
   primary.onclick=next;
   const stickerButton=showSticker || (!!resultImage && (button==='SIGUIENTE RONDA' || button==='VOLVER A INTENTAR' || button==='VOLVER A JUGAR'));
-  primary.classList.toggle('sticker',stickerButton);
+  primary.classList.toggle('sticker',stickerButton);primary.classList.toggle('ds025-ending-button',button==='VER DESENLACE');
   primary.style.backgroundImage=stickerButton ? (showSticker ? "url('assets/empezarbanquete.png')" : `url('assets/${button==='SIGUIENTE RONDA'?'siguiente.png':'reintentar.png'}')`) : ''; 
   secondary.className='action secondary';
   secondary.classList.toggle('sticker',!!resultImage || showSticker);

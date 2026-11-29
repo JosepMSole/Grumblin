@@ -202,6 +202,31 @@
 @media (min-width:768px) and (min-aspect-ratio:4/5){
   html,body{background:#090403 url('assets/bg-desktop.jpg') center center / cover no-repeat fixed!important;}
 }
+
+/* v0.25: CTA narrativo legible incluso en las pantallas con stickers gráficos. */
+.ds025-ending-button,
+#nextRound.ds025-ending-button,
+#primary.ds025-ending-button,
+.overlay.is-result #primary.ds025-ending-button,
+.overlay.ds-result-mode #primary.ds025-ending-button {
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  width:78cqw!important;max-width:90%!important;height:14cqw!important;min-height:44px!important;
+  margin:0 auto!important;padding:0 3cqw!important;
+  background:#310c08!important;background-image:linear-gradient(180deg,#64200f,#220907 65%,#41140b)!important;
+  border:2px solid #f1bd62!important;border-radius:10px!important;
+  box-shadow:inset 0 0 0 2px #8d4e22,0 0 15px #e6a14c77!important;
+  color:#ffe2a3!important;-webkit-text-fill-color:#ffe2a3!important;
+  font-family:Georgia,'Times New Roman',serif!important;font-size:4.2cqw!important;
+  font-weight:800!important;line-height:1.1!important;letter-spacing:.03em!important;
+  text-shadow:0 1px 3px #100300!important;text-align:center!important;
+  opacity:1!important;visibility:visible!important;overflow:visible!important;
+  position:relative!important;z-index:11!important;
+  filter:none!important;animation:ds025EndingPulse 2.3s ease-in-out infinite!important;
+  cursor:pointer!important;touch-action:manipulation!important;
+}
+@keyframes ds025EndingPulse {0%,100%{box-shadow:inset 0 0 0 2px #8d4e22,0 0 12px #e6a14c70}50%{box-shadow:inset 0 0 0 2px #b97933,0 0 24px #ffd27bce}}
+.ds025-ending-button:active{filter:brightness(1.2)!important;}
+
 </style></head><body><main class="stage blurred" id="stage"><div class="scene"><img class="title" src="assets/title.png" alt="El Gran Cambiazo"><div class="hud round" id="round">RONDA 1/3</div><div class="hud timer" id="timer">00:10</div><div class="subtitle" id="subtitle">CAMBIAZOS: <strong>0 / 4</strong></div><div class="board-region"><div class="board" id="board" role="group" aria-label="Regalos"></div></div><div class="message" id="message"></div><img class="instruction" src="assets/instructions.png" alt="Toca cada regalo original y su versión Grumblin"><button class="nav" id="exit" aria-label="Salir">×</button></div><section class="overlay" id="overlay"><img class="ds-intro-grumblin" src="assets/grumblin-intro.png" alt="" aria-hidden="true"><img class="splat" src="assets/splatterbox2.png" alt=""><img class="overlay-sticker" id="boxSticker" src="assets/overlay-title.png" alt="El Gran Cambiazo" hidden><img class="ds-result-grumblin" id="dsResultGrumblin" src="assets/results/grumblin-success-1.png" alt="Grumblin" aria-hidden="true" hidden><img class="ds-result-heading" id="dsResultHeading" src="assets/results/result-success-1.png" alt="Ronda completada" hidden><div class="dialog"><h1 id="dlgTitle">¡EL GRAN CAMBIAZO!</h1><p id="dlgText">Toca primero un
 regalo original
 y luego su versión Grumblin
@@ -247,7 +272,7 @@ function shuffle(array){for(let i=array.length-1;i>0;i--){const j=Math.floor(Mat
 function showDialog(title,text,action,label='CONTINUAR',other='VOLVER A FECHORÍAS',opts={}){running=false;cancelAnimationFrame(raf);stage.classList.add('blurred');$('dlgTitle').textContent=title;$('dlgText').textContent=text;primary.textContent=label;primary.onclick=action;secondary.textContent=other;secondary.onclick=leave;const ds17Action=(str)=>/SIGUIENTE RONDA/i.test(str)?'next':/REINTENTAR RONDA|VOLVER A INTENTAR/i.test(str)?'retry':/^SALIR$/i.test(str)?'exit':'';
 for(const [btn,labelText] of [[primary,label],[secondary,other]]){
  const kind=ds17Action(labelText);
- btn.dataset.ds17Action=kind;btn.classList.toggle('ds17-sticker-button',!!kind);
+ btn.dataset.ds17Action=kind;btn.classList.toggle('ds17-sticker-button',!!kind);btn.classList.toggle('ds025-ending-button',labelText==='VER DESENLACE');
 }const dsFailure=opts.resultType==='fail';
 const dsResult=opts.resultType==='success'||opts.resultType==='fail';
 const dsHeading=$('dsResultHeading'),dsGrumblin=$('dsResultGrumblin');
