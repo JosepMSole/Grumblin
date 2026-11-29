@@ -1,0 +1,10 @@
+LAS LUCES INFERNALES v4
+
+- Bloque inicial centrado verticalmente en el splatter verde.
+- Música de fondo sustituida por GRUMBLINCHRISTMAS__4_luces2.mp3 en bucle.
+- Sonido bing.mp3 al apagar correctamente una bombilla.
+- Se conservan las 25 luces, la selección aleatoria, las 3 rondas y las 20 locuciones del Grumblin.
+
+Abre index.html o app.html para probarlo.
+
+V5: fondo bgluces.webm en bucle y temporizador centrado horizontalmente en su placa.
