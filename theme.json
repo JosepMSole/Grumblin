@@ -1,0 +1,31 @@
+{
+  "schema": "disturbing-stories.fechorias-navidenas.theme",
+  "schemaVersion": 1,
+  "sourceAppVersion": "0.4",
+  "themeName": "custom",
+  "settings": {
+    "background": "#060b0e",
+    "surface": "#100d0f",
+    "panel": "#2b1b1e",
+    "panel2": "#40252b",
+    "text": "#fafe2a",
+    "muted": "#d0b5a4",
+    "accent": "#a22920",
+    "gold": "#dabd79",
+    "outline": "#fbff00",
+    "readerBackground": "#050a0d",
+    "readerText": "#d6dde0",
+    "readerFont": "verdana",
+    "readerSize": 19,
+    "readerLine": 1.85,
+    "readerGap": 1.65,
+    "homeFont": "arial",
+    "logoWidth": 86,
+    "homeTextSize": 15,
+    "homeShade": 64,
+    "buttonSize": 16,
+    "buttonPadding": 7,
+    "homeGap": 14,
+    "radius": 14
+  }
+}

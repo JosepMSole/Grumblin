@@ -1,0 +1,659 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#100d0f">
+<title>Fechorías Navideñas · Disturbing Stories</title>
+<style>
+:root{color-scheme:dark;--bg:#100c0e;--panel:#211619;--panel2:#2a1b1e;--cream:#f5e6cc;--sub:#c5b3a4;--red:#b52e32;--gold:#dabd79;--line:#66514c}*{box-sizing:border-box}html{min-height:100%;background:var(--bg)}body{margin:0;color:var(--cream);font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:radial-gradient(ellipse at 50% -10%,#472024 0,transparent 52%),linear-gradient(145deg,#190d10,#0a0c0b 75%);min-height:100vh}button,a{-webkit-tap-highlight-color:transparent}button{cursor:pointer;font:inherit}button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:4px}.snow{position:fixed;inset:0;pointer-events:none;opacity:.2;background-image:radial-gradient(#fff 1px,transparent 1.5px),radial-gradient(#fff 1px,transparent 1.5px);background-size:110px 120px,160px 190px;background-position:10px 20px,60px 85px;z-index:0}.screen{display:none;position:relative;z-index:1;min-height:100dvh;padding:22px 18px 40px}.screen.active{display:flex;flex-direction:column}.shell{width:min(100%,1000px);margin:auto}.smalltop{display:flex;align-items:center;justify-content:space-between;gap:12px}.eyebrow{color:var(--gold);letter-spacing:.24em;font-size:11px;font-weight:800;text-transform:uppercase}h1,h2,h3{font-family:Georgia,'Times New Roman',serif;letter-spacing:.02em}h1{font-size:clamp(42px,8vw,78px);line-height:.96;margin:10px 0 14px;text-transform:uppercase;text-shadow:0 8px 35px #000}h2{font-size:clamp(30px,5vw,49px);margin:10px 0 20px}h3{font-size:23px;margin:0}.lead{color:var(--sub);font-size:clamp(15px,2vw,18px);line-height:1.65}.main{min-height:calc(100dvh - 70px);display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:clamp(28px,5vw,75px)}.hero{position:relative;min-height:410px;display:grid;place-items:center}.moon{width:min(80vw,370px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 40% 35%,#e7d9a8,#a78059 62%,#402723 78%);box-shadow:0 0 75px #b3483c33,inset -22px -20px 35px #120a0d;position:absolute;opacity:.8}.grumblin{font-size:clamp(175px,23vw,270px);position:relative;filter:drop-shadow(0 20px 10px #080708);transform:rotate(-8deg);user-select:none}.hero-note{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);white-space:nowrap;color:var(--gold);font:italic 17px Georgia,serif}.menu{display:grid;gap:12px;margin-top:26px}.bigbutton{width:100%;display:flex;align-items:center;justify-content:space-between;text-align:left;gap:20px;padding:20px 22px;border:1px solid #8e685c;border-radius:11px;background:linear-gradient(110deg,#382020,#1f1819);color:var(--cream);font-size:14px;font-weight:800;letter-spacing:.12em;text-decoration:none;transition:transform .15s,background .15s,border-color .15s}.bigbutton:hover{transform:translateY(-2px);background:#4c2729;border-color:var(--gold)}.bigbutton.primary{background:linear-gradient(100deg,#b53b36,#681f27);border-color:#d16b51}.bigbutton span:last-child{font-size:24px;color:var(--gold)}.muted{color:var(--sub);font-size:12px}.note{padding:16px 20px;border:1px solid #71554a;border-radius:10px;background:#1d1516aa;font:italic 17px/1.55 Georgia,serif;color:#ead4b3}.topbar{width:min(100%,980px);margin:0 auto 30px;display:flex;align-items:center;gap:15px;justify-content:space-between}.back{border:1px solid var(--line);background:#211a1b;border-radius:8px;color:var(--cream);padding:11px 15px;font-weight:700}.back:hover{border-color:var(--gold)}.reading{max-width:760px;margin:0 auto}.reading .story{font:18px/1.9 Georgia,serif;text-align:justify;color:#efe3d7}.reading .story p{margin:0 0 1.25em}.reading .story p.dialogue{color:var(--gold)}.rule{width:75px;height:2px;background:var(--red);margin:22px 0}.reading .introend{border-top:1px solid var(--line);margin-top:38px;padding:26px 0}.chooser{max-width:980px;margin:0 auto;width:100%}.gamegrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:25px 0}.gamecard{min-height:210px;padding:23px;display:flex;flex-direction:column;align-items:start;gap:13px;text-align:left;border:1px solid #67524b;border-radius:14px;color:var(--cream);background:linear-gradient(145deg,#382428,#171416);transition:transform .15s,border-color .15s}.gamecard:hover{transform:translateY(-3px);border-color:var(--gold)}.gamecard .emoji{font-size:38px}.gamecard .desc{color:var(--sub);font-size:14px;line-height:1.5}.gamecard .go{margin-top:auto;color:var(--gold);font-weight:800;font-size:12px;letter-spacing:.1em}.placeholder{max-width:630px;margin:auto;text-align:center;border:1px solid var(--line);border-radius:16px;padding:30px;background:#211a1b}.placeholder .emoji{font-size:72px}.pill{display:inline-flex;align-items:center;gap:8px;color:var(--gold);border:1px solid #76543c;padding:8px 13px;border-radius:50px;font-size:12px;letter-spacing:.08em}.center{text-align:center}.smallfooter{color:#98877f;font-size:11px;letter-spacing:.09em;text-align:center;margin-top:28px}.overlay{position:fixed;inset:0;background:#000d;z-index:15;display:none;align-items:center;justify-content:center;padding:18px}.overlay.open{display:flex}.dialog{max-width:530px;width:100%;border:1px solid #9b6c56;border-radius:16px;padding:30px;background:linear-gradient(145deg,#3b2024,#1b1416);box-shadow:0 25px 80px #000}.dialog h2{font-size:34px;margin:6px 0 15px}.dialog p{line-height:1.7;color:#e6d4c8}.dialog strong{color:var(--gold)}.dialog .bigbutton{margin-top:25px}.videoIntro{position:fixed;inset:0;background:#000;z-index:30;display:none}.videoIntro.show{display:block}.videoIntro video{width:100%;height:100%;object-fit:cover}.skip{position:absolute;inset:0;border:0;background:transparent;color:white;text-align:right;display:flex;align-items:start;justify-content:end;padding:20px}.skip span{padding:10px 15px;background:#0009;border:1px solid #ffffff50;border-radius:30px;font-size:12px;letter-spacing:.08em}body.no-scroll{overflow:hidden}@media(max-width:760px){.main{grid-template-columns:1fr;gap:0;padding-top:12px}.hero{min-height:225px;order:-1}.moon{width:210px}.grumblin{font-size:160px}.hero-note{bottom:0;font-size:14px}.heroText{text-align:center}h1{font-size:clamp(38px,11vw,60px)}.menu{margin-top:20px}.gamegrid{grid-template-columns:1fr;gap:12px}.gamecard{min-height:160px}.screen{padding:18px 15px 35px}.reading .story{font-size:16px;line-height:1.85}.dialog{padding:23px}.smalltop{justify-content:center}}@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* v0.2 · Ilustraciones originales y estilo de lectura Disturbing Stories App */
+#home{isolation:isolate;background:#090b0e}
+#home::before{content:"";position:fixed;inset:0;z-index:-2;background-image:url('assets/frames/frame3.jpg');background-repeat:no-repeat;background-size:cover;background-position:center 43%;pointer-events:none}
+#home::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(4,7,10,.89) 0%,rgba(4,7,10,.78) 39%,rgba(4,7,10,.30) 100%),linear-gradient(0deg,rgba(3,7,10,.72),transparent 38%)}
+#home .hero .moon,#home .hero .grumblin{display:none}
+#home .hero{min-height:420px}
+#home .hero-note{bottom:14px;text-shadow:0 2px 12px #000;white-space:normal;text-align:center;max-width:300px}
+#read{background:#050a0d;color:#d6dde0}
+#read .reading{max-width:940px}
+#read .reading .story{font-family:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;font-size:clamp(16px,1.65vw,19px);line-height:1.85;font-weight:400;letter-spacing:0;text-align:justify;color:#d6dde0;hyphens:auto;overflow-wrap:break-word}
+#read .reading .story p{margin:0 0 1.65em}
+#read .reading .story p.dialogue{color:inherit}
+#read .reading .story .story-frames{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:28px 0 30px;width:100%}
+#read .reading .story .story-frames img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border:0}
+@media(max-width:760px){#home::after{background:linear-gradient(0deg,rgba(3,7,10,.96) 0%,rgba(3,7,10,.75) 52%,rgba(3,7,10,.38) 100%)}#home::before{background-position:center top}#home .hero{min-height:190px}#read .reading .story{font-size:17px;line-height:1.85}#read .reading .story .story-frames{gap:7px;margin:22px 0 25px}}
+
+/* v0.3 · HOME compacta con logotipo oficial y sin desplazamiento */
+#home{height:100dvh;min-height:0;overflow:hidden;padding:clamp(8px,2vh,24px) clamp(12px,3vw,28px)}
+#home .shell{width:min(100%,850px);height:100%;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(7px,1.5vh,18px)}
+#home .main{display:flex;min-height:0;width:100%;flex:1 1 auto;flex-direction:column;justify-content:center;align-items:center;gap:0;padding:0}
+#home .heroText{width:100%;display:flex;flex-direction:column;align-items:center;text-align:center;min-height:0;gap:0}
+#home .homeLogo{display:block;width:min(100%,min(780px,84vh));max-height:clamp(95px,39dvh,345px);object-fit:contain;object-position:center;filter:drop-shadow(0 8px 18px rgba(0,0,0,.8));flex:0 1 auto}
+#home .lead{font-size:clamp(12px,1.65vw,18px);line-height:1.35;margin:clamp(5px,1vh,12px) 0 clamp(9px,2vh,23px);color:#f1e2d0;text-shadow:0 2px 9px #000,0 1px 3px #000}
+#home .lead span{display:block;white-space:nowrap}
+#home .menu{display:grid;gap:clamp(6px,1.2vh,11px);width:min(100%,540px);margin:0}
+#home .bigbutton{min-height:0;padding:clamp(8px,1.55vh,15px) clamp(12px,2.2vw,20px);font-size:clamp(10px,1.35vw,14px);line-height:1.2}
+#home .bigbutton span:last-child{font-size:clamp(16px,2vh,23px)}
+#home .smallfooter{flex:0 0 auto;margin:0;font-size:clamp(8px,1.1vw,11px);line-height:1.2;text-shadow:0 2px 8px #000}
+#home::after{background:linear-gradient(0deg,rgba(3,7,10,.80),rgba(3,7,10,.52) 48%,rgba(3,7,10,.48)),linear-gradient(90deg,rgba(3,7,10,.45),rgba(3,7,10,.20))}
+@media(max-width:760px){#home .main{padding:0}#home .homeLogo{width:min(100%,73dvh);max-height:34dvh}#home .lead{font-size:clamp(10px,2.95vw,15px)}#home .bigbutton{font-size:clamp(10px,2.6vw,13px)}#home::after{background:linear-gradient(0deg,rgba(3,7,10,.94),rgba(3,7,10,.68) 55%,rgba(3,7,10,.34))}}
+@media(max-width:380px){#home .lead{font-size:clamp(9px,2.65vw,12px)}#home .bigbutton{letter-spacing:.045em}}
+@media(max-height:600px){#home .homeLogo{max-height:29dvh}#home .lead{margin:3px 0 7px;line-height:1.22}#home .menu{gap:5px}#home .bigbutton{padding:7px 12px}#home .smallfooter{font-size:9px}}
+@media(max-height:430px){#home .homeLogo{max-height:22dvh}#home .lead{font-size:11px;margin:2px 0 5px}#home .bigbutton{padding:5px 10px;font-size:10px}#home .menu{gap:3px}}
+
+/* v0.4 · Tema importado del LAB y vídeo de fondo en bucle */
+:root{
+ --bg:#060b0e;--surface:#100d0f;--panel:#2b1b1e;--panel2:#2b1b1e2;
+ --cream:#fafe2a;--sub:#d0b5a4;--red:#a22920;--gold:#dabd79;--line:#fbff00;
+ --reader-bg:#050a0d;--reader-text:#d6dde0;
+ --radius:14px;--button-font-size:16px;
+}
+html{background:var(--bg)}
+body{color:var(--cream);background:var(--bg);font-family:Arial,Helvetica,sans-serif}
+#home{background:var(--bg)}
+#home .homeVideo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center center;z-index:-1;pointer-events:none}
+#home::before{z-index:-2}
+#home::after{z-index:0;background:rgba(0,0,0,0.64)!important}
+#home .shell{position:relative;z-index:1}
+#home .homeLogo{width:86%;max-width:780px;max-height:clamp(95px,39dvh,345px)}
+#home .lead{font-family:Arial,Helvetica,sans-serif;font-size:15px;color:var(--cream)}
+#home .menu{gap:14px}
+#home .bigbutton{font-size:16px;padding:7px 16px}
+.bigbutton,.gamecard,.back,.dialog{border-radius:var(--radius)}
+.bigbutton{background:linear-gradient(110deg,var(--panel2),var(--panel));border-color:var(--line);color:var(--cream);font-size:var(--button-font-size);display:flex;justify-content:center;align-items:center;text-align:center;position:relative;gap:0;min-height:42px}
+.bigbutton.primary{background:linear-gradient(110deg,var(--red),var(--panel2));border-color:var(--line)}
+.bigbutton:hover{background:var(--panel2);border-color:var(--gold)}
+.bigbutton span:last-child{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:20px;color:var(--gold);pointer-events:none}
+.back{background:var(--panel);border-color:var(--line);color:var(--cream);text-align:center}
+.gamecard{align-items:center;justify-content:center;text-align:center;background:linear-gradient(145deg,var(--panel2),var(--panel));border-color:var(--line)}
+.gamecard .emoji,.gamecard h3,.gamecard .desc,.gamecard .go{width:100%;text-align:center}
+.gamecard .desc{color:var(--muted,var(--sub))}
+.gamecard .go{margin-top:0;color:var(--gold)}
+.dialog{background:linear-gradient(145deg,var(--panel2),var(--panel));border-color:var(--line);text-align:center}
+.dialog .bigbutton{width:100%}
+.placeholder{background:var(--surface);border-color:var(--line)}
+.note{background:var(--panel);border-color:var(--line);text-align:center;color:var(--cream)}
+#read{background:var(--reader-bg);color:var(--reader-text)}
+#read .reading .story{font-family:Verdana,Geneva,sans-serif;font-size:19px;line-height:1.85;color:var(--reader-text);text-align:justify}
+#read .reading .story p{margin-bottom:1.65em}
+#read .introend{border-top:1px solid var(--line)}
+#read .introend .bigbutton{width:100%}
+#choose .chooser .lead{color:var(--sub)}
+#choose .gamecard .desc{color:var(--sub)}
+@media(max-width:760px){
+ #home .homeLogo{width:86%;max-height:34dvh}
+ #home .lead{font-size:15px}
+ #home .bigbutton{font-size:clamp(11px,3.3vw,16px);padding:7px 28px}
+ #read .reading .story{font-size:19px;line-height:1.85}
+ .gamecard{min-height:160px}
+}
+@media(max-height:600px){#home .homeLogo{max-height:29dvh}#home .menu{gap:clamp(3px,1vh,9px)}#home .bigbutton{padding:5px 24px}#home .lead{font-size:clamp(10px,2.5vh,15px)}}
+@media(max-height:430px){#home .homeLogo{max-height:22dvh}#home .bigbutton{font-size:11px;padding:3px 24px}}
+
+/* v0.5 · Botones azul oscuro al 90 %, submenú tipográfico y locución sincronizada */
+:root{--button-navy:rgba(5,24,45,.90)}
+.bigbutton,.bigbutton.primary,.bigbutton:hover,.bigbutton.primary:hover,
+.gamecard,.gamecard:hover,.back,.back:hover{
+ background:var(--button-navy);background-image:none;
+}
+/* Los textos de la selección comparten el lenguaje tipográfico de HOME. */
+#choose{font-family:Arial,Helvetica,sans-serif}
+#choose h2,#choose h3{font-family:Arial,Helvetica,sans-serif;color:var(--cream);letter-spacing:.035em}
+#choose h2{font-size:clamp(24px,4.2vw,42px);font-weight:800}
+#choose h3{font-size:clamp(16px,2vw,22px);font-weight:800}
+#choose .chooser .lead{font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.65;color:var(--cream)}
+#choose .eyebrow{font-family:Arial,Helvetica,sans-serif;color:var(--gold)}
+#choose .gamecard{font-family:Arial,Helvetica,sans-serif;color:var(--cream)}
+#choose .gamecard .desc{font-size:15px;line-height:1.55;color:var(--sub)}
+#choose .gamecard .go{font-size:14px;color:var(--gold);font-weight:800}
+#choose .note{font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6}
+#loreOverlay .dialog{max-height:calc(100dvh - 32px);overflow:auto}
+#loreOverlay .lore-script{min-height:0}
+#loreOverlay .lore-script p{white-space:pre-wrap;overflow-wrap:break-word}
+@media(max-width:760px){#choose .gamecard{min-height:155px}}
+
+
+
+/* v0.9 · integración real del minijuego del reloj y card ilustrada */
+#choose .gamecard.card-reloj{position:relative;overflow:hidden;align-items:stretch;justify-content:flex-end;min-height:245px;padding:0;border-color:#8d6d56;background:#091014 url('assets/reloj-card.png') center 34%/cover no-repeat;color:#fff;text-align:center;isolation:isolate}
+#choose .gamecard.card-reloj::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.10) 0%,rgba(0,0,0,.16) 40%,rgba(0,0,0,.72) 100%);pointer-events:none}
+#choose .gamecard.card-reloj > *{position:relative;z-index:1}
+#choose .gamecard.card-reloj .card-copy{width:100%;display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px 16px 16px}
+#choose .gamecard.card-reloj h3{margin:0;display:inline-block;max-width:100%;padding:7px 12px;border-radius:8px;background:rgba(0,0,0,.74);box-shadow:0 2px 10px rgba(0,0,0,.45)}
+#choose .gamecard.card-reloj .desc,#choose .gamecard.card-reloj .go{display:inline-block;width:auto;max-width:100%;padding:7px 12px;border-radius:8px;background:rgba(0,0,0,.74);box-shadow:0 2px 10px rgba(0,0,0,.45)}
+#choose .gamecard.card-reloj .desc{color:#fff;line-height:1.45}
+#choose .gamecard.card-reloj .go{margin-top:2px;color:var(--gold)}
+@media(max-width:760px){#choose .gamecard.card-reloj{min-height:230px;background-position:center 30%}#choose .gamecard.card-reloj .card-copy{padding:16px 14px 14px}}
+
+/* v0.6 — video de fondo también en selección, barrido de luz del logo y banner editorial */
+#choose{isolation:isolate;background:#060b0e;overflow:hidden}
+#choose .chooseVideo{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;object-position:center center;z-index:-2;pointer-events:none}
+#choose::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:rgba(0,0,0,.64)}
+#choose .topbar,#choose .chooser{position:relative;z-index:1}
+#home .logoWrap{position:relative;width:86%;max-width:780px;max-height:clamp(95px,39dvh,345px);flex:0 1 auto;line-height:0;isolation:isolate}
+#home .logoWrap .homeLogo{display:block;width:100%;max-width:100%;height:auto;max-height:clamp(95px,39dvh,345px);object-fit:contain;filter:drop-shadow(0 8px 18px rgba(0,0,0,.8))}
+#home .logoShine{position:absolute;inset:0;pointer-events:none;z-index:1;opacity:0;background:linear-gradient(106deg,transparent 0%,transparent 38%,rgba(255,255,255,.04) 44%,rgba(255,245,202,.55) 49%,rgba(255,255,255,.78) 50%,rgba(255,245,205,.30) 52%,transparent 59%,transparent 100%);background-size:280% 100%;background-position:110% center;-webkit-mask-image:url('assets/logo-fechorias.png');mask-image:url('assets/logo-fechorias.png');-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-size:contain;mask-size:contain;-webkit-mask-position:center;mask-position:center;animation:logoLightPass 7s ease-in-out infinite}
+@keyframes logoLightPass{0%,12%{opacity:0;background-position:110% center}16%{opacity:.9}42%{opacity:.8}52%,100%{opacity:0;background-position:-95% center}}
+#read .reading .storyBanner{display:block;width:100%;height:auto;margin:0 auto clamp(24px,4vw,43px);object-fit:contain}
+@media(max-width:760px){#home .logoWrap,#home .logoWrap .homeLogo{max-height:34dvh}#choose::before{background:linear-gradient(0deg,rgba(3,7,10,.85),rgba(3,7,10,.68))}#read .reading .storyBanner{margin-bottom:24px}}
+@media(max-height:600px){#home .logoWrap,#home .logoWrap .homeLogo{max-height:29dvh}}
+@media(max-height:430px){#home .logoWrap,#home .logoWrap .homeLogo{max-height:22dvh}}
+@media(prefers-reduced-motion:reduce){#home .logoShine{animation:none;opacity:0}}
+
+
+/* v0.7 · Barrido luminoso visible y repetido sobre el logotipo. */
+#home .logoWrap{overflow:visible}
+#home .logoShine{
+  display:block!important;position:absolute;inset:0;pointer-events:none;z-index:3;
+  opacity:1!important;
+  background:linear-gradient(105deg,transparent 39%,rgba(255,247,203,.04) 43%,rgba(255,255,247,.85) 48%,rgba(255,255,255,.98) 50%,rgba(255,238,170,.72) 52%,rgba(255,247,203,.05) 57%,transparent 61%);
+  background-size:350% 100%;background-position:100% 50%;
+  -webkit-mask-image:url('assets/logo-fechorias.png');mask-image:url('assets/logo-fechorias.png');
+  -webkit-mask-size:100% 100%;mask-size:100% 100%;
+  -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+  -webkit-mask-position:center;mask-position:center;
+  animation:grumblinLogoSweep 6s linear infinite!important;
+  filter:drop-shadow(0 0 4px rgba(255,246,201,.55));
+}
+@keyframes grumblinLogoSweep{
+  0%,12%{background-position:100% 50%}
+  46%,100%{background-position:0% 50%}
+}
+/* Control accesible, fijo y compacto, sin solaparse con los botones de HOME. */
+.musicToggle{position:fixed;top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));z-index:12;width:42px;height:42px;display:flex;align-items:center;justify-content:center;border-radius:12px;border:1px solid rgba(251,255,0,.62);background:rgba(5,24,45,.90);color:#fafe2a;cursor:pointer;box-shadow:0 4px 18px rgba(0,0,0,.35)}
+.musicToggle[hidden]{display:none!important}
+.musicToggle:hover{background:rgba(12,38,68,.95)}
+.musicToggle .mutedSlash{display:none}
+.musicToggle.is-muted .mutedSlash{display:block}
+.musicToggle.is-muted .soundWaves{display:none}
+#home .smallfooter a{color:inherit;text-decoration:none;border-bottom:1px solid rgba(218,189,121,.65)}
+#home .smallfooter a:hover{color:var(--gold)}
+#home .menu>.bigbutton{justify-content:center;text-align:center}
+#home .lead span{white-space:normal}
+@media(prefers-reduced-motion:reduce){#home .logoShine{animation:none!important;background:none!important}}
+
+
+/* v0.8 · START interactivo y entrada cinemática a HOME */
+.startScreen{position:fixed;inset:0;z-index:45;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#03070b;isolation:isolate;transition:opacity .35s ease,visibility .35s ease}
+.startScreen[hidden]{display:none!important}
+.startScreen.is-gone{opacity:0;visibility:hidden;pointer-events:none}
+.startScreen video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;pointer-events:none}
+.startScreen::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.30);z-index:-1;pointer-events:none}
+.startButton{position:relative;display:block;width:min(90vw,850px);max-height:85dvh;padding:0;border:0;background:transparent;cursor:pointer;outline-offset:8px;filter:drop-shadow(0 14px 35px rgba(0,0,0,.85));animation:startBreath 3.8s ease-in-out infinite}
+.startButton img{display:block;width:100%;max-height:85dvh;object-fit:contain;user-select:none;-webkit-user-drag:none}
+.startButton::after{content:"";position:absolute;inset:8% 12%;border-radius:50%;border:2px solid rgba(255,244,159,0);pointer-events:none;transform:scale(.7)}
+.startButton.is-pressed{animation:startTap .42s cubic-bezier(.2,.75,.2,1) both;pointer-events:none}
+.startButton.is-pressed::after{animation:startPulse .43s ease-out both}
+@keyframes startBreath{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}
+@keyframes startTap{0%{transform:scale(1);filter:brightness(1)}35%{transform:scale(.94);filter:brightness(1.45) drop-shadow(0 0 22px rgba(255,234,121,.7))}100%{transform:scale(1.12);opacity:0;filter:brightness(1.65)}}
+@keyframes startPulse{10%{border-color:rgba(255,246,185,.85);opacity:1}100%{border-color:rgba(255,246,185,0);transform:scale(1.65);opacity:0}}
+/* Animación secuencial: el último elemento alcanza su sitio a los 2 s. */
+#home.home-enter .logoWrap{animation:homeEnterLogo 1.0s cubic-bezier(.16,1,.3,1) both}
+#home.home-enter .lead{animation:homeEnterLine 1.2s .22s cubic-bezier(.16,1,.3,1) both}
+#home.home-enter .menu>.bigbutton:nth-child(1){animation:homeEnterLine 1.15s .38s cubic-bezier(.16,1,.3,1) both}
+#home.home-enter .menu>.bigbutton:nth-child(2){animation:homeEnterLine 1.15s .52s cubic-bezier(.16,1,.3,1) both}
+#home.home-enter .menu>.bigbutton:nth-child(3){animation:homeEnterLine 1.15s .66s cubic-bezier(.16,1,.3,1) both}
+#home.home-enter .smallfooter{animation:homeEnterLine 1.1s .9s cubic-bezier(.16,1,.3,1) both}
+@keyframes homeEnterLogo{from{opacity:0;transform:translateY(-36px) scale(.87);filter:blur(5px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+@keyframes homeEnterLine{from{opacity:0;transform:translateY(24px);filter:blur(3px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+@media(prefers-reduced-motion:reduce){.startButton,.startButton.is-pressed,#home.home-enter .logoWrap,#home.home-enter .lead,#home.home-enter .menu>.bigbutton,#home.home-enter .smallfooter{animation:none!important}.startScreen{transition:none}}
+
+/* v0.10 · Sticker oficial, tarjeta con imagen actualizada y vista de juego integrada. */
+#choose .gamecard.card-reloj{background-image:url('assets/reloj-card.png');background-position:center center;background-size:cover}
+#choose .gamecard.card-reloj .card-copy{gap:8px}
+#choose .gamecard.card-reloj .reloj-title-sticker{width:min(100%,370px);height:auto;display:block;object-fit:contain;filter:drop-shadow(0 2px 8px rgba(0,0,0,.55))}
+#choose .gamecard.card-reloj .desc,#choose .gamecard.card-reloj .go{background:rgba(0,0,0,.90);border-radius:7px;width:fit-content;max-width:100%;padding:7px 11px}
+#minigameHost{position:fixed;inset:0;z-index:100;background:#070508;display:none}
+#minigameHost.open{display:block}
+#minigameFrame{display:block;width:100%;height:100%;border:0;background:#070508}
+
+/* v0.11 · sticker vivo, zoom selectivo y entrada cinematográfica del juego */
+#choose .reloj-title-sticker{animation:stickerWiggle 4.1s ease-in-out infinite;transform-origin:50% 53%;will-change:transform}
+@keyframes stickerWiggle{
+  0%,100%{transform:translate(0,0) rotate(0deg) scale(1)}
+  17%{transform:translate(-2px,-2px) rotate(-1.2deg) scale(1.035)}
+  35%{transform:translate(2px,1px) rotate(1.1deg) scale(.99)}
+  57%{transform:translate(-1px,0) rotate(-.8deg) scale(1.03)}
+  78%{transform:translate(1px,-1px) rotate(.7deg) scale(1.01)}
+}
+#choose.transition-to-game{overflow:hidden;pointer-events:none}
+#choose.transition-to-game .chooser,#choose.transition-to-game .topbar{will-change:transform,filter,opacity;transition:transform 1s cubic-bezier(.3,.7,.2,1),filter 1s ease,opacity 1s ease}
+#choose.transition-to-game .chooser,#choose.transition-to-game .topbar{transform:scale(1);filter:blur(0);opacity:1}
+#choose.transition-to-game.zooming .chooser{transform:scale(1.85);filter:blur(15px);opacity:.18}
+#choose.transition-to-game.zooming .topbar{transform:scale(1.25);filter:blur(15px);opacity:0}
+#choose.transition-to-game.zooming .reloj-title-sticker{animation:none}
+#minigameHost{filter:blur(0);transition:filter 1s ease;will-change:filter}
+#minigameHost.entering{filter:blur(16px)}
+@media(prefers-reduced-motion:reduce){#choose .reloj-title-sticker{animation:none}#choose.transition-to-game .chooser,#choose.transition-to-game .topbar,#minigameHost{transition:none!important}}
+
+/* v0.12 · Las Luces Infernales integrado, misma composición que el reloj */
+#choose .gamecard.card-luces{
+  position:relative;overflow:hidden;align-items:stretch;justify-content:flex-end;
+  min-height:245px;padding:0;border-color:#8d6d56;
+  background:#091014 url('assets/luces-card.png') center center/cover no-repeat;
+  color:#fff;text-align:center;isolation:isolate;
+}
+#choose .gamecard.card-luces::before{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(0,0,0,.10) 0%,rgba(0,0,0,.16) 40%,rgba(0,0,0,.72) 100%);
+  pointer-events:none;
+}
+#choose .gamecard.card-luces > *{position:relative;z-index:1}
+#choose .gamecard.card-luces .card-copy{
+  width:100%;display:flex;flex-direction:column;align-items:center;
+  gap:8px;padding:18px 16px 16px;
+}
+#choose .gamecard.card-luces .luces-title-sticker{
+  width:min(100%,370px);height:auto;display:block;object-fit:contain;
+  filter:drop-shadow(0 2px 8px rgba(0,0,0,.55));
+  animation:stickerWiggle 4.1s ease-in-out infinite;
+  transform-origin:50% 53%;will-change:transform;
+}
+#choose .gamecard.card-luces .desc,#choose .gamecard.card-luces .go{
+  display:inline-block;background:rgba(0,0,0,.90);border-radius:7px;
+  width:fit-content;max-width:100%;padding:7px 11px;
+  box-shadow:0 2px 10px rgba(0,0,0,.45);
+}
+#choose .gamecard.card-luces .desc{color:#fff;line-height:1.45}
+#choose .gamecard.card-luces .go{margin-top:2px;color:var(--gold)}
+#choose.transition-to-game.zooming .luces-title-sticker{animation:none}
+@media(max-width:760px){#choose .gamecard.card-luces{min-height:230px}#choose .gamecard.card-luces .card-copy{padding:16px 14px 14px}}
+@media(prefers-reduced-motion:reduce){#choose .gamecard.card-luces .luces-title-sticker{animation:none}}
+
+/* v0.13 · El Gran Cambiazo integrado con el mismo patrón visual de cards activas */
+#choose .gamecard.card-cambiazo{
+ position:relative;overflow:hidden;align-items:stretch;justify-content:flex-end;
+ min-height:245px;padding:0;border-color:#8d6d56;
+ background:#091014 url('assets/cambiazo-card.png') center center/cover no-repeat;
+ color:#fff;text-align:center;isolation:isolate;
+}
+#choose .gamecard.card-cambiazo::before{
+ content:"";position:absolute;inset:0;
+ background:linear-gradient(180deg,rgba(0,0,0,.10) 0%,rgba(0,0,0,.16) 40%,rgba(0,0,0,.72) 100%);
+ pointer-events:none;
+}
+#choose .gamecard.card-cambiazo > *{position:relative;z-index:1}
+#choose .gamecard.card-cambiazo .card-copy{
+ width:100%;display:flex;flex-direction:column;align-items:center;
+ gap:8px;padding:18px 16px 16px;
+}
+#choose .gamecard.card-cambiazo .cambiazo-title-sticker{
+ width:min(100%,370px);height:auto;display:block;object-fit:contain;
+ filter:drop-shadow(0 2px 8px rgba(0,0,0,.55));
+ animation:stickerWiggle 4.1s ease-in-out infinite;
+ transform-origin:50% 53%;will-change:transform;
+}
+#choose .gamecard.card-cambiazo .desc,#choose .gamecard.card-cambiazo .go{
+ display:inline-block;background:rgba(0,0,0,.90);border-radius:7px;
+ width:fit-content;max-width:100%;padding:7px 11px;
+ box-shadow:0 2px 10px rgba(0,0,0,.45);
+}
+#choose .gamecard.card-cambiazo .desc{color:#fff;line-height:1.45}
+#choose .gamecard.card-cambiazo .go{margin-top:2px;color:var(--gold)}
+#choose.transition-to-game.zooming .cambiazo-title-sticker{animation:none}
+@media(max-width:760px){#choose .gamecard.card-cambiazo{min-height:230px}#choose .gamecard.card-cambiazo .card-copy{padding:16px 14px 14px}}
+@media(prefers-reduced-motion:reduce){#choose .gamecard.card-cambiazo .cambiazo-title-sticker{animation:none}}
+
+
+/* v0.15 — encabezado gráfico, animaciones independientes y zoom continuo */
+#choose .choose-heading-sticker{display:block;width:min(93%,770px);height:auto;max-height:clamp(43px,12vw,120px);object-fit:contain;margin:5px auto 8px;filter:drop-shadow(0 3px 12px #0009)}
+#home .version-mark{color:#eac57d;font-weight:700;letter-spacing:.065em}
+/* Oscilación suave del logo, independiente del brillo de la marca. */
+#home .logoWrap .homeLogo{transform-origin:center;animation:mainLogoBreath 8.5s ease-in-out infinite}
+@keyframes mainLogoBreath{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+/* Destacado persistente pero discreto del CTA principal. */
+#home .menu>button.bigbutton.primary[data-go="choose"]{animation:chooseButtonGlow 3.5s ease-in-out infinite;border-color:#edc568;position:relative;z-index:1}
+@keyframes chooseButtonGlow{0%,100%{box-shadow:0 0 0 rgba(255,202,74,0),inset 0 0 0 rgba(255,217,113,0);filter:brightness(1)}50%{box-shadow:0 0 21px rgba(255,173,38,.62),inset 0 0 10px rgba(255,217,113,.35);filter:brightness(1.18)}}
+/* Cada sticker es independiente y su patrón no coincide. */
+#choose .gamecard.card-reloj .reloj-title-sticker{animation:wiggleReloj 4.37s cubic-bezier(.45,0,.55,1) -1.31s infinite}
+#choose .gamecard.card-luces .luces-title-sticker{animation:wiggleLuces 5.13s ease-in-out -3.41s infinite}
+#choose .gamecard.card-cambiazo .cambiazo-title-sticker{animation:wiggleCambiazo 3.89s ease-in-out -0.78s infinite}
+@keyframes wiggleReloj{0%,100%{transform:translate(0,0) rotate(-.5deg) scale(1)}21%{transform:translate(2px,-3px) rotate(1.3deg) scale(1.026)}49%{transform:translate(-2px,1px) rotate(-1.4deg) scale(.994)}78%{transform:translate(2px,0) rotate(.5deg) scale(1.016)}}
+@keyframes wiggleLuces{0%,100%{transform:translate(1px,0) rotate(.3deg) scale(1.002)}28%{transform:translate(-3px,1px) rotate(-.9deg) scale(1.031)}52%{transform:translate(2px,-2px) rotate(1.1deg) scale(1)}81%{transform:translate(-1px,2px) rotate(-.6deg) scale(.99)}}
+@keyframes wiggleCambiazo{0%,100%{transform:translate(0,1px) rotate(.2deg) scale(1)}19%{transform:translate(2px,2px) rotate(1.35deg) scale(.988)}44%{transform:translate(-2px,-2px) rotate(-1.6deg) scale(1.045)}69%{transform:translate(2px,-1px) rotate(.7deg) scale(1.017)}87%{transform:translate(-1px,0) rotate(-.4deg) scale(.993)}}
+/* Zoom del vídeo de fondo en sincronía con la selección de la card. */
+#choose.transition-to-game .chooseVideo{transition:transform 1s cubic-bezier(.3,.7,.2,1),filter 1s ease,opacity 1s ease;transform:scale(1);transform-origin:var(--zoom-x,50%) var(--zoom-y,50%);will-change:transform,filter,opacity}
+#choose.transition-to-game.zooming .chooseVideo{transform:scale(1.85);filter:blur(12px);opacity:.33}
+#choose.transition-to-game.zooming .gamecard [class$="-title-sticker"]{animation:none}
+@media(prefers-reduced-motion:reduce){#home .logoWrap .homeLogo,#home .menu>button.bigbutton.primary[data-go="choose"],#choose .gamecard.card-reloj .reloj-title-sticker,#choose .gamecard.card-luces .luces-title-sticker,#choose .gamecard.card-cambiazo .cambiazo-title-sticker{animation:none!important}#choose.transition-to-game .chooseVideo{transition:none!important}}
+
+
+/* v0.15 · salida cinematográfica, inversa a la entrada */
+#minigameHost.leaving{display:block;pointer-events:none;animation:dsGameZoomOut .85s cubic-bezier(.32,.05,.18,1) both;transform-origin:50% 50%}
+#minigameHost.leaving #minigameFrame{pointer-events:none}
+@keyframes dsGameZoomOut{0%{transform:scale(1);filter:blur(0);opacity:1}100%{transform:scale(.66);filter:blur(19px);opacity:0}}
+#choose.transition-to-game.zooming{pointer-events:none}
+@media(prefers-reduced-motion:reduce){#minigameHost.leaving{animation:dsGameFadeOut .3s ease both}@keyframes dsGameFadeOut{to{opacity:0}}}
+
+/* v0.20: Grumblin dedicado a «¡Eh, tú!», sin título duplicado */
+#loreOverlay{isolation:isolate;overflow:hidden}
+#loreOverlay .lore-grumblin{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;user-select:none;z-index:1;animation:loreGrumblinIn .75s ease-out both}
+#loreOverlay .dialog{position:relative;z-index:2;margin-bottom:min(16vh,150px);max-height:calc(100dvh - 190px);overflow:auto}
+#loreOverlay .lore-visually-hidden{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+@keyframes loreGrumblinIn{from{transform:translateY(8%);opacity:0}to{transform:translateY(0);opacity:1}}
+@media(max-height:640px){#loreOverlay .dialog{margin-bottom:8vh;max-height:70dvh}}
+
+/* v0.20: la cuarta tarjeta conserva la misma identidad que las demás. */
+#choose .card-banquete{background-image:linear-gradient(#10080455,#100804b8),url('assets/banquete-card.png');background-size:cover;background-position:center}
+#choose .banquete-title-sticker{display:block;width:100%;max-width:100%;height:auto;object-fit:contain;transform-origin:50% 50%;animation:cardWiggle 4.66s ease-in-out infinite}
+
+/* v0.22 · Banquete: mismo fondo de lectura de card que el resto */
+#choose .gamecard.card-banquete .desc,#choose .gamecard.card-banquete .go{
+ display:inline-block;width:fit-content;max-width:100%;padding:7px 11px;
+ border-radius:7px;background:rgba(0,0,0,.90);
+ box-shadow:0 2px 10px rgba(0,0,0,.45);text-align:center;
+}
+#choose .gamecard.card-banquete .desc{color:#fff;line-height:1.45}
+#choose .gamecard.card-banquete .go{color:var(--gold);margin-top:2px}
+#choose .gamecard.card-banquete .card-copy{gap:8px}
+
+/* v0.24 · Banquete: mismo wiggle independiente que las otras tarjetas. */
+#choose .gamecard.card-banquete .banquete-title-sticker{
+  animation:wiggleBanquete 4.67s ease-in-out -2.17s infinite;
+  transform-origin:50% 50%;
+}
+@keyframes wiggleBanquete{
+  0%,100%{transform:translate(0,0) rotate(-.2deg) scale(1)}
+  23%{transform:translate(-2px,-2px) rotate(1.1deg) scale(1.024)}
+  53%{transform:translate(2px,1px) rotate(-1.35deg) scale(.992)}
+  76%{transform:translate(-1px,1px) rotate(.55deg) scale(1.017)}
+}
+#choose .gamecard.card-banquete .card-copy{gap:12px}
+#choose .gamecard.card-banquete .go{margin-top:7px}
+@media(prefers-reduced-motion:reduce){
+  #choose .gamecard.card-banquete .banquete-title-sticker{animation:none!important}
+}
+/* v0.24 · Music toggle visible above the embedded narrative, unobtrusively. */
+body:has(#minigameHost.open) .musicToggle{z-index:130}
+body:not(.ds024-narrative) #musicToggle{z-index:12}
+body.ds024-narrative #musicToggle{position:fixed;top:max(14px,env(safe-area-inset-top));right:max(15px,env(safe-area-inset-right));width:39px;height:39px;opacity:.78}
+</style>
+</head>
+<body class="no-scroll">
+<div class="startScreen" id="startScreen" aria-label="Iniciar Fechorías Navideñas">
+ <video id="startBackgroundVideo" autoplay muted loop playsinline preload="auto" poster="assets/frames/frame3.jpg"><source src="assets/grumblin-loop-menu.webm" type="video/webm"></video>
+ <button type="button" id="startButton" class="startButton" aria-label="Iniciar Fechorías Navideñas"><img src="assets/iniciar.png" alt="INICIAR · Fechorías Navideñas" draggable="false"></button>
+</div>
+<div class="snow"></div>
+<div class="videoIntro" id="introVideo" aria-label="Introducción en vídeo"><video id="introPlayer" playsinline muted autoplay preload="auto"><source src="assets/intro.webm" type="video/webm"></video><button type="button" class="skip" id="skipVideo" aria-label="Saltar introducción"><span>TOCA PARA SALTAR ×</span></button></div>
+<section class="screen active" id="home"><video class="homeVideo" id="homeBackgroundVideo" autoplay muted loop playsinline preload="auto" aria-hidden="true" poster="assets/frames/frame3.jpg"><source src="assets/grumblin-loop-menu.webm" type="video/webm"></video><div class="shell"><div class="main"><div class="heroText"><div class="logoWrap"><img class="homeLogo" src="assets/logo-fechorias.png" alt="Fechorías Navideñas · El Grumblin"><span class="logoShine" aria-hidden="true"></span></div><p class="lead"><span>Hay una Navidad demasiado perfecta,</span><span>un Grumblin demasiado irritado...</span><span>...y cuatro formas de estropearlo todo...</span></p><div class="menu"><button class="bigbutton" type="button" data-go="read">LEER INTRODUCCIÓN</button><button class="bigbutton primary" type="button" data-go="choose">ESCOGER FECHORÍA</button><a class="bigbutton" href="https://www.disturbingstories.com/" target="_blank" rel="noopener noreferrer">DESCUBRE DISTURBING STORIES</a></div></div></div><div class="smallfooter"><span class="version-mark">v0.24</span> · DISTURBING STORIES · <a href="https://www.viandavisual.com/" target="_blank" rel="noopener noreferrer">VIANDA VISUAL</a></div></div></section><section class="screen" id="read"><div class="topbar"><button class="back" data-go="home" type="button">← VOLVER</button></div><article class="reading"><img class="storyBanner" src="assets/banner-story.jpg" alt="La Navidad del Grumblin · Disturbing Stories #081"><div class="story" id="storyBody"></div><div class="introend"><button class="bigbutton primary" data-go="choose" type="button">ESCOGER FECHORÍA <span>→</span></button></div></article></section>
+<section class="screen" id="choose"><video class="chooseVideo" id="chooseBackgroundVideo" autoplay muted loop playsinline preload="metadata" aria-hidden="true" poster="assets/frames/frame3.jpg"><source src="assets/grumblin-loop-menu.webm" type="video/webm"></video><div class="topbar"><button class="back" data-go="home" type="button">← VOLVER</button></div><main class="chooser"><div class="center"><div class="eyebrow">EL GRUMBLIN NECESITA TU AYUDA</div><img class="choose-heading-sticker" src="assets/escoge-tu-fechoria.png" alt="Escoge tu fechoría" draggable="false"><p class="lead">Cada travesura tiene su propia forma de arruinar la Navidad. Y quizá algo peor.</p></div><div class="gamegrid"><button class="gamecard card-cambiazo" data-game="cambiazo" aria-label="El gran cambiazo"><div class="card-copy"><img class="cambiazo-title-sticker" src="assets/cambiazo-sticker.png" alt="El gran cambiazo" draggable="false"><span class="desc">Empareja cada regalo original con su versión Grumblin.</span><span class="go">JUGAR AHORA →</span></div></button><button class="gamecard card-luces" data-game="luces" aria-label="Las luces infernales"><div class="card-copy"><img class="luces-title-sticker" src="assets/luces-sticker.png" alt="Las luces infernales" draggable="false"><span class="desc">Apaga las bombillas antes de que vuelvan a encenderse.</span><span class="go">JUGAR AHORA →</span></div></button><button class="gamecard card-reloj" data-game="reloj" aria-label="El reloj adelantado"><div class="card-copy"><img class="reloj-title-sticker" src="assets/reloj-sticker.png" alt="El reloj adelantado" draggable="false"><span class="desc">Haz que las doce campanadas suenen antes de tiempo.</span><span class="go">JUGAR AHORA →</span></div></button><button class="gamecard card-banquete" data-game="banquete" aria-label="El banquete imposible"><div class="card-copy"><img class="banquete-title-sticker" src="assets/banquete-sticker.png" alt="El banquete imposible" draggable="false"><span class="desc">Memoriza la receta y reproduce la secuencia.</span><span class="go">JUGAR AHORA →</span></div></button></div></main></section>
+<section class="screen" id="game"><div class="topbar"><button class="back" data-go="choose" type="button">← TODAS LAS FECHORÍAS</button><span class="eyebrow">GAME #5</span></div><div class="placeholder"><div class="emoji" id="gameEmoji">🎁</div><div class="pill">ESPACIO RESERVADO PARA EL MINIJUEGO</div><h2 id="gameTitle">El gran cambiazo</h2><p class="lead" id="gameDescription"></p><p class="muted">Esta es la app madre. Aquí se integrará el minijuego independiente cuando esté listo.</p><button class="bigbutton" data-go="choose" type="button">ESCOGER OTRA FECHORÍA <span>←</span></button></div></section>
+<div class="overlay" id="loreOverlay" role="dialog" aria-modal="true" aria-labelledby="loreTitle"><img class="lore-grumblin" src="assets/grumblin-ehtu.png" alt="" aria-hidden="true"><div class="dialog"><div class="eyebrow">UN PEQUEÑO AVISO DEL GRUMBLIN</div><h2 id="loreTitle" class="lore-visually-hidden">¡Eh, tú!</h2><div class="lore-script"><p>Podrás jugar a las <strong>cuatro fechorías</strong> tantas veces como quieras. Incluso descubrir todos sus finales. No voy a impedírtelo.</p><p>Pero, si esta Navidad solo pudiera haber ocurrido <strong>una</strong>… sería la primera que escogieras.</p><p>Así que elige bien. <em>O elige fatal. Eso también me sirve.</em></p></div><button type="button" id="closeLore" class="bigbutton primary">ENTENDIDO, GRUMBLIN <span>→</span></button></div></div>
+<audio id="startDing" preload="auto" src="assets/ding.mp3"></audio>
+<audio id="loreAudio" preload="auto" src="assets/ehtu.mp3"></audio>
+<audio id="menuMusic" preload="auto" loop src="assets/grumblin-christmas.mp3"></audio>
+<button type="button" id="musicToggle" class="musicToggle" aria-label="Silenciar música" aria-pressed="false" title="Silenciar música"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path class="soundWaves" d="M15 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/><path class="mutedSlash" d="m15 9 6 6m0-6-6 6"/></svg></button>
+<div id="minigameHost" aria-label="Minijuego abierto"><iframe id="minigameFrame" title="El reloj adelantado" allow="autoplay; fullscreen" loading="eager"></iframe></div>
+<script>
+'use strict';
+const STORY=["Había pocas cosas capaces de irritar al Grumblin tanto como descubrir que algo funcionaba exactamente como debía. Una puerta que cerraba bien podía soportarla durante algunos minutos… siempre que nadie presumiera demasiado de ello. Una fila perfectamente ordenada empezaba a ponerlo nervioso antes incluso de alcanzar el tercer puesto. Sin embargo, aquella Nochebuena encontró algo mucho peor que todas esas pequeñas aberraciones reunidas.", "Desde lo alto de una colina contempló un pueblo cubierto por la nieve, iluminado con una precisión casi ofensiva. Las guirnaldas recorrían los tejados sin una sola bombilla fundida, mientras las ventanas devolvían reflejos cálidos sobre las calles heladas. En la plaza principal se alzaba un abeto enorme, cargado de luces y adornos cuidadosamente distribuidos. Incluso la nieve parecía haber recibido instrucciones, porque se acumulaba solamente donde podía resultar más bonita.", "El Grumblin entrecerró los ojos mientras sentía crecer una incómoda presión detrás de la frente. Había viajado durante varios días sin rumbo definido, buscando poco más que algún lugar donde pasar aquella noche. Sin embargo, semejante exhibición de felicidad perfectamente organizada empezaba a parecerle una provocación demasiado evidente para ignorarla. Bajó por la ladera convencido de que alguien debía investigar personalmente aquella preocupante anomalía navideña.", "A la entrada encontró un cartel adornado con letras doradas, ramas de acebo y pequeños cascabeles plateados. El mensaje aseguraba orgullosamente que allí se celebraba la Navidad más feliz de toda la región. El Grumblin leyó aquella afirmación dos veces, permaneciendo inmóvil mientras comenzaban a caer nuevos copos sobre su cabeza. Entonces transmutó su aspecto y en cuestión de segundos le salieron de la piel jirones de tela roja y blanca que le envolvieron todo el cuerpo menos la cara. En cuestión de segundos se había convertido en un Grumblin navideño, con todo su outfit de Papa Noel.", "—Ya veremos si continúa siendo tan feliz cuando termine esta noche… —murmuró satisfecho.", "La indumentaria que vestía la consideraba extraordinariamente discreta y completamente apropiada: llevaba pantalones rojos, botas negras, una chaqueta navideña ribeteada de piel y un gorro puntiagudo del que colgaba un cascabel. Sobre la espalda transportaba además un saco enorme, porque cualquier Grumblin responsable sabía que ciertos objetos podían resultar útiles cuando menos se esperaba.", "Mientras recorría las calles descubrió niños jugando sin discutir, familias que no perdían ningún paquete, melodías navideñas en los altavoces, y vecinos ayudándose amablemente con las decoraciones. Nadie había quemado la cena, ningún pequeño lloraba junto a un regalo equivocado y tampoco parecía existir un solo cortocircuito dispuesto a mejorar la celebración. Aquella acumulación de circunstancias empezó a parecerle una falta de respeto hacia cualquier criatura mínimamente comprometida con el caos.", "Las campanas de la plaza interrumpieron sus pensamientos antes de que pudiera indignarse todavía más. Varias familias caminaban hacia una gran casona donde parecía concentrarse la celebración principal de aquella noche. Allí compartirían la cena, repartirían los regalos y escucharían posteriormente al coro infantil preparado durante semanas. El gran árbol navideño también ocupaba su salón principal, convertido aparentemente en el orgullo indiscutible del pueblo entero.", "El Grumblin sonrió al comprender que acababa de encontrar exactamente el lugar que necesitaba.", "Esperó hasta quedarse solo, trepó por una tubería y alcanzó silenciosamente una chimenea bastante ancha. La entrada resultó bastante menos elegante de lo previsto, porque terminó cayendo sobre unas cenizas apagadas después de varios minutos descendiendo torpemente. Cuando consiguió levantarse llevaba el gorro torcido, la cara ennegrecida y buena parte de su dignidad todavía atrapada dentro del conducto.", "—Una entrada perfectamente ejecutada siempre requiere cierto margen de improvisación — sentenció mientras se sacudía.", "El salón permanecía vacío, aunque todo estaba preparado para recibir a los invitados en cualquier momento. Cerca de una pared descubrió una montaña de regalos, cada uno cuidadosamente identificado con el nombre de su destinatario. Aquella precisión le pareció tan innecesariamente eficiente que extendió inmediatamente una mano hacia la primera etiqueta.", "Entonces una sucesión de luces verdes iluminó el enorme árbol situado detrás de él.", "El Grumblin se volvió despacio y descubrió una pequeña caja de control conectada mediante numerosos cables a las guirnaldas. Algunos adornos se movían gracias a diminutos mecanismos ocultos, mientras diferentes secuencias luminosas recorrían las ramas desde la base hasta la estrella. Durante varios segundos olvidó completamente los regalos, fascinado por todas las posibilidades que ofrecía semejante instalación.", "Cerca de una de las paredes descubrió entonces un gran reloj de pie, antiguo y cuidadosamente conservado, cuyo péndulo marcaba cada segundo con una precisión casi irritante. Sobre la esfera, las agujas avanzaban lentamente hacia la medianoche, mientras una pequeña llave de ajuste permanecía encajada discretamente en uno de los laterales del mecanismo.", "El Grumblin observó primero la hora, después la llave y finalmente volvió a mirar la hora con una sonrisa cada vez más amplia.", "Aquello también podía resultar interesante.", "Sin embargo, antes de examinarlo mejor, un aroma procedente de la cocina terminó de complicarlo todo. Desde una puerta entreabierta pudo ver bandejas, pasteles, salsas, especias y numerosos recipientes repletos de ingredientes todavía sin utilizar. Al rebuscar dentro de su propio saco encontró además varios frascos misteriosos que conservaba desde alguna fechoría anterior, aunque ni siquiera recordaba exactamente qué contenían.", "Regresó finalmente al salón y contempló las posibilidades que acababan de desplegarse ante él.", "Los regalos esperaban perfectamente etiquetados junto a la pared, ofreciendo una oportunidad magnífica para provocar confusión. El árbol escondía mecanismos suficientes para transformar aquella decoración impecable en algo considerablemente menos previsible. El reloj antiguo seguía haciendo “tic,tac” en el salón, mientras la cocina prometía combinaciones que ninguna receta sensata habría recomendado jamás.", "El Grumblin comenzó entonces a caminar alrededor del salón mientras intentaba decidir con toda la seriedad profesional que exigía semejante situación. Podía diseñar trampas complicadísimas, improvisar huidas imposibles y encontrar rápidamente el punto débil de cualquier celebración. Sin embargo, escoger entre cuatro fechorías igualmente prometedoras pertenecía a una disciplina mucho más ingrata.", "Después de varios minutos continuaba exactamente donde había empezado, aunque jamás habría reconocido semejante fracaso.", "Fue entonces cuando percibió algo que llevaba demasiado tiempo intentando ignorar dentro de aquella habitación. No se trataba de un ruido, una sombra ni tampoco de alguno de los habitantes aproximándose por el pasillo… era simplemente la desagradable certeza de que alguien llevaba observándolo desde hacía bastante rato.", "El Grumblin dejó de caminar, levantó lentamente la cabeza y terminó dirigiendo la mirada hacia ti.", "Su sonrisa regresó con tanta naturalidad que parecía haber estado esperando aquel descubrimiento desde el principio. No preguntó quién eras, tampoco mostró sorpresa ni consideró necesario ofrecer ninguna explicación sobre lo ocurrido… se limitó a observarte durante unos segundos, como quien acaba de encontrar una herramienta especialmente útil en el momento preciso.", "—Tú llevas bastante rato mirando, así que podrías empezar a resultar útil.", "El Grumblin señaló los regalos, después el árbol, el reloj, y finalmente la cocina, dejando muy claro que cualquiera de aquellas posibilidades podía convertirse en una fechoría memorable. Desde el pasillo comenzaron entonces a escucharse voces, pasos y risas cada vez más cercanas, indicando que la celebración estaba a punto de comenzar.", "—Escoge una antes de que alguien atraviese esa puerta —ordenó mientras volvía a sonreírte.", "Después inclinó ligeramente la cabeza, fijó nuevamente sus ojos sobre ti y añadió una última advertencia.", "—Y recuerda bien una cosa: la primera elección siempre cuenta…"];
+const games={cambiazo:{title:'El gran cambiazo',emoji:'🎁',desc:'Empareja regalos originales con sus versiones Grumblin. Tres rondas de 4, 7 y 10 cambiazos.'},luces:{title:'Las luces infernales',emoji:'🎄',desc:'Apaga todas las bombillas antes de que vuelvan a encenderse. Cada ronda se vuelve más rápida.'},reloj:{title:'El reloj adelantado',emoji:'',desc:'Detén las agujas exactamente a las doce. Haz que las campanadas suenen antes de tiempo.'},banquete:{title:'El banquete imposible',emoji:'🍗',desc:'Añade los ingredientes misteriosos siguiendo las indicaciones antes de que los platos lleguen al salón.'}};
+const storyBody=document.getElementById('storyBody');
+// Colocación exacta de los tres dípticos según la versión web de la Story #081.
+const FRAMES_AFTER = [
+ {end:'con todo su outfit de Papa Noel.', pair:[1,2]},
+ {end:'todavía atrapada dentro del conducto.', pair:[3,4]},
+ {end:'terminó dirigiendo la mirada hacia ti.', pair:[5,6]}
+];
+for(const paragraph of STORY){
+ const el=document.createElement('p');el.textContent=paragraph;
+ if(paragraph.startsWith('—'))el.className='dialogue';
+ storyBody.appendChild(el);
+ const frames=FRAMES_AFTER.find(item=>paragraph.endsWith(item.end));
+ if(frames){
+  const gallery=document.createElement('div');gallery.className='story-frames';
+  gallery.setAttribute('role','group');gallery.setAttribute('aria-label',`Ilustraciones ${frames.pair.join(' y ')} de La Navidad del Grumblin`);
+  for(const number of frames.pair){
+   const img=document.createElement('img');img.src=`assets/frames/frame${number}.jpg`;
+   img.alt=`La Navidad del Grumblin · Ilustración ${number}`;img.loading='lazy';img.decoding='async';
+   gallery.appendChild(img);
+  }
+  storyBody.appendChild(gallery);
+ }
+}
+
+// v0.5: voz del Grumblin y aparición completa del texto en 5 segundos.
+const loreAudio=document.getElementById('loreAudio');
+const loreParagraphs=Array.from(document.querySelectorAll('#loreOverlay .lore-script p'));
+const loreFullText=loreParagraphs.map(p=>p.textContent);
+const loreTotalChars=loreFullText.reduce((sum,part)=>sum+part.length,0);
+let loreTypingFrame=0;
+function renderLoreChars(count){
+ let available=count;
+ loreParagraphs.forEach((p,i)=>{const shown=Math.min(Math.max(available,0),loreFullText[i].length);p.textContent=loreFullText[i].slice(0,shown);available-=shown;});
+}
+function stopLorePlayback(){
+ cancelAnimationFrame(loreTypingFrame);
+ loreAudio.pause();
+ try{loreAudio.currentTime=0}catch(e){}
+ restoreMenuMusicVolume();
+}
+function startLorePlayback(){
+ stopLorePlayback();
+ duckMenuMusic();
+ renderLoreChars(0);
+ // Ejecutamos play() directamente desde el gesto del usuario para permitir audio móvil.
+ const playback=loreAudio.play();
+ const startTyping=()=>{
+  const start=performance.now();
+  const tick=(now)=>{
+   const progress=Math.min(1,(now-start)/20000);
+   renderLoreChars(Math.floor(progress*loreTotalChars));
+   if(progress<1)loreTypingFrame=requestAnimationFrame(tick);
+   else renderLoreChars(loreTotalChars);
+  };
+  loreTypingFrame=requestAnimationFrame(tick);
+ };
+ if(playback&&typeof playback.then==='function')playback.then(startTyping).catch(startTyping);
+ else startTyping();
+}
+
+const APP_VERSION='v0.24';
+const LORE_STORAGE_KEY='fechorias-navidenas-lore-seen-'+APP_VERSION;
+function hasSeenLore(){try{return localStorage.getItem(LORE_STORAGE_KEY)==='1'}catch(e){return false}}
+function markLoreSeen(){try{localStorage.setItem(LORE_STORAGE_KEY,'1')}catch(e){}}
+let current='home',previous='home',loreShown=hasSeenLore();
+let startActivated=false;
+// v0.7 · Música persistente en las pantallas de la app madre.
+const menuMusic=document.getElementById('menuMusic');
+const musicToggle=document.getElementById('musicToggle');
+menuMusic.volume=0.5;
+let musicMuted=false;
+let narrativePlaying=false;
+function pauseMenuMusic(){menuMusic.pause();}
+function duckMenuMusic(){menuMusic.volume=0.17;}
+function restoreMenuMusicVolume(){menuMusic.volume=0.5;}
+function resumeMenuMusic(){
+ if(!startActivated || musicMuted || introVideoIsShowing() || (document.getElementById('minigameHost')?.classList.contains('open') && !narrativePlaying))return;
+ if(!['home','read','choose'].includes(current))return;
+ const promise=menuMusic.play();
+ if(promise && promise.catch)promise.catch(()=>{}); // Políticas de autoplay en móviles.
+}
+function introVideoIsShowing(){return document.getElementById('introVideo').classList.contains('show');}
+function updateMusicControl(){
+ musicToggle.classList.toggle('is-muted',musicMuted);
+ musicToggle.setAttribute('aria-pressed',String(musicMuted));
+ musicToggle.setAttribute('aria-label',musicMuted?'Activar música':'Silenciar música');
+ musicToggle.title=musicMuted?'Activar música':'Silenciar música';
+ musicToggle.hidden= !startActivated || (!['home','read','choose'].includes(current) && !narrativePlaying);
+}
+musicToggle.addEventListener('click',()=>{
+ musicMuted=!musicMuted;
+ if(musicMuted)pauseMenuMusic();else resumeMenuMusic();
+ updateMusicControl();
+});
+// El primer toque del usuario permite reintentar reproducción en iOS y navegadores restrictivos.
+document.addEventListener('pointerdown',()=>{if(startActivated && !musicMuted && menuMusic.paused && (!document.getElementById('minigameHost')?.classList.contains('open') || narrativePlaying))resumeMenuMusic();},{passive:true});
+
+// START habilita audio de forma legítima tras pulsación del usuario.
+const startScreen=document.getElementById('startScreen');
+const startButton=document.getElementById('startButton');
+const startBackgroundVideo=document.getElementById('startBackgroundVideo');
+startButton.addEventListener('click',()=>{
+ if(startActivated)return;
+ startActivated=true;
+ updateMusicControl();
+ startButton.classList.add('is-pressed');
+ const ding=document.getElementById('startDing');ding.currentTime=0;const dingPlay=ding.play();if(dingPlay?.catch)dingPlay.catch(()=>{});
+ restoreMenuMusicVolume();
+ resumeMenuMusic(); // Dentro del gesto: importante para Safari/iOS.
+ document.getElementById('homeBackgroundVideo').play().catch(()=>{});
+ window.setTimeout(()=>{
+  document.getElementById('home').classList.add('home-enter');
+  startScreen.classList.add('is-gone');
+  startBackgroundVideo.pause();
+  document.body.classList.remove('no-scroll');
+ },340);
+ window.setTimeout(()=>{startScreen.hidden=true;},740);
+});
+startBackgroundVideo.play().catch(()=>{});
+// Deep-link fallback for standalone game exits, refreshes and browser-back.
+if(location.hash==='#choose' || location.hash==='#fechorias'){
+ startActivated=true;
+ startScreen.hidden=true;
+ startBackgroundVideo.pause();
+ document.body.classList.remove('no-scroll');
+ document.getElementById('home').classList.remove('active');
+ document.getElementById('choose').classList.add('active');
+ current='choose';
+ const chooseBg=document.getElementById('chooseBackgroundVideo');
+ if(chooseBg)chooseBg.play().catch(()=>{});
+ updateMusicControl();
+}
+function go(id){if(!startActivated || !document.getElementById(id))return;document.getElementById('home').classList.remove('home-enter');previous=current;document.getElementById(current).classList.remove('active');current=id;document.getElementById(current).classList.add('active');window.scrollTo(0,0);for(const [screen,vid] of [['home','homeBackgroundVideo'],['choose','chooseBackgroundVideo']]){const v=document.getElementById(vid);if(!v)continue;if(screen===id){v.play().catch(()=>{});}else{v.pause();}}if(id==='choose'&&!loreShown){loreShown=true;markLoreSeen();document.getElementById('loreOverlay').classList.add('open');document.body.classList.add('no-scroll');startLorePlayback()}
+ if(id==='game')pauseMenuMusic();else resumeMenuMusic();
+ updateMusicControl();
+}
+document.querySelectorAll('[data-go]').forEach(el=>el.addEventListener('click',()=>go(el.dataset.go)));
+loreAudio.addEventListener('ended',restoreMenuMusicVolume);
+document.getElementById('closeLore').addEventListener('click',()=>{stopLorePlayback();document.getElementById('loreOverlay').classList.remove('open');document.body.classList.remove('no-scroll');resumeMenuMusic()});
+const gameHost=document.getElementById('minigameHost');
+const gameFrame=document.getElementById('minigameFrame');
+let activeGame=null, fadeToken=0, fadeFrame=0, launchInProgress=false;
+let narrativeLaunchPending=false;
+let focusTimer=0,launchTimer=0;
+function fadeMenuMusicOut(duration=2000){
+ const token=++fadeToken;
+ cancelAnimationFrame(fadeFrame);
+ if(menuMusic.paused || musicMuted){menuMusic.pause();return;}
+ const initialVolume=menuMusic.volume;
+ const t0=performance.now();
+ function step(t){
+  if(token!==fadeToken)return;
+  const fraction=Math.min(1,(t-t0)/duration);
+  menuMusic.volume=Math.max(0,initialVolume*(1-fraction));
+  if(fraction<1)fadeFrame=requestAnimationFrame(step);
+  else{menuMusic.pause();menuMusic.volume=0.5;}
+ }
+ fadeFrame=requestAnimationFrame(step);
+}
+function openMinigame(id,selectedCard){
+ if(activeGame||launchInProgress||closingGame)return;
+ launchInProgress=true;
+ // Fade the music concurrently: visual zoom 1s, then gameplay loads.
+ fadeMenuMusicOut(2000);
+ const choose=document.getElementById('choose');
+ const chooser=choose.querySelector('.chooser');
+ if(selectedCard){
+  const r=selectedCard.getBoundingClientRect();
+  const x=r.left+r.width/2, y=r.top+r.height/2;
+  // Transform origin calculated from the real card position, not screen centre.
+  const cr=chooser.getBoundingClientRect();
+  chooser.style.transformOrigin=`${x-cr.left}px ${y-cr.top}px`;
+  choose.style.setProperty('--zoom-x',`${x}px`);choose.style.setProperty('--zoom-y',`${y}px`);
+ }
+ choose.classList.add('transition-to-game');
+ // Force start frame before the cinematic move.
+ void choose.offsetWidth;
+ requestAnimationFrame(()=>choose.classList.add('zooming'));
+ launchTimer=setTimeout(()=>{
+  activeGame=id;narrativePlaying=false;launchInProgress=false;
+  gameHost.classList.add('open','entering');
+  document.body.classList.add('no-scroll');
+  gameFrame.src=`games/${id}/app.html`;
+  gameFrame.focus();
+  // If frame loading stalls, still release blur so user can interact.
+  clearTimeout(focusTimer);
+  focusTimer=setTimeout(()=>gameHost.classList.remove('entering'),1600);
+ },1000);
+}
+gameFrame.addEventListener('load',()=>{
+ if(!activeGame)return;
+ clearTimeout(focusTimer);
+ requestAnimationFrame(()=>requestAnimationFrame(()=>gameHost.classList.remove('entering')));
+});
+let closingGame=false;
+function closeMinigame(destination='choose'){
+ if(!activeGame||closingGame)return;
+ closingGame=true;
+ clearTimeout(focusTimer);clearTimeout(launchTimer);launchInProgress=false;
+ const choose=document.getElementById('choose');
+ // El zoom de entrada estaba congelado detrás del juego. Lo invertimos mientras el iframe se aleja.
+ choose.classList.remove('zooming');
+ gameHost.classList.remove('entering');
+ gameHost.classList.add('leaving');
+ const finish=()=>{
+  activeGame=null;narrativePlaying=false;narrativeLaunchPending=false;document.body.classList.remove('ds024-narrative');closingGame=false;
+  gameHost.classList.remove('open','leaving','entering');
+  gameFrame.removeAttribute('src');
+  choose.classList.remove('transition-to-game','zooming');
+  choose.querySelector('.chooser').style.transformOrigin='';
+  choose.style.removeProperty('--zoom-x');choose.style.removeProperty('--zoom-y');
+  document.body.classList.remove('no-scroll');
+  if(current!==destination)go(destination);
+  ++fadeToken;cancelAnimationFrame(fadeFrame);
+  menuMusic.pause();menuMusic.volume=.5;
+  resumeMenuMusic();updateMusicControl();
+  const chooseBg=document.getElementById('chooseBackgroundVideo');
+  if(chooseBg&&chooseBg.paused)chooseBg.play().catch(()=>{});
+ };
+ setTimeout(finish,window.matchMedia('(prefers-reduced-motion: reduce)').matches?320:860);
+}
+
+window.addEventListener('message',event=>{
+ if(!activeGame || event.source!==gameFrame.contentWindow)return;
+ const data=event.data;
+ if(!data || data.game!==activeGame)return;
+ if(data.type==='fechorias:minigame-exit')closeMinigame();
+ if(data.type==='fechorias:narrative-open' && !narrativePlaying && !narrativeLaunchPending){
+   narrativeLaunchPending=true;
+   // The user has explicitly requested the ending on the third-round victory screen.
+   ++fadeToken;cancelAnimationFrame(fadeFrame);
+   gameHost.classList.add('entering');
+   const chosenGame=activeGame;
+   setTimeout(()=>{
+     if(activeGame!==chosenGame || closingGame)return;
+     narrativePlaying=true;narrativeLaunchPending=false;document.body.classList.add('ds024-narrative');
+     gameFrame.src=`finales/${chosenGame}.html`;
+     menuMusic.volume=.5;
+     if(!musicMuted)resumeMenuMusic();
+     updateMusicControl();
+   },390);
+ }
+ if(data.type==='fechorias:narrative-exit' && narrativePlaying){closeMinigame('home');}
+ // Completion event remains available for future achievements and narrative tracking.
+});
+// v0.15: velocidades y fases independientes para los tres stickers del selector.
+for(const [selector,base] of [['.reloj-title-sticker',4.37],['.luces-title-sticker',5.13],['.cambiazo-title-sticker',3.89],['.banquete-title-sticker',4.66]]){
+ const sticker=document.querySelector('#choose '+selector);
+ if(sticker){sticker.style.animationDuration=(base*(.86+Math.random()*.28)).toFixed(3)+'s';
+ sticker.style.animationDelay=(-Math.random()*base).toFixed(3)+'s';}
+}
+document.querySelectorAll('[data-game]').forEach(el=>el.addEventListener('click',()=>{
+ const id=el.dataset.game,g=games[id];if(!g)return;
+ if(id==='reloj'||id==='luces'||id==='cambiazo'||id==='banquete'){openMinigame(id,el);return;}
+ const target=`games/${id}/app.html`;
+ if(location.protocol!=='file:' && window.FECHORIAS_CONNECTED_GAMES===true){fadeMenuMusicOut(2000);window.location.href=target;return;}
+ document.getElementById('gameEmoji').textContent=g.emoji||'🎮';
+ document.getElementById('gameTitle').textContent=g.title;
+ document.getElementById('gameDescription').textContent=g.desc;go('game');
+}));
+// La pantalla START sustituye al disparo automático de la intro opcional.
+// Conservamos el reproductor y su botón para compatibilidad futura.
+const intro=document.getElementById('introVideo'),player=document.getElementById('introPlayer');
+function endIntro(){intro.classList.remove('show');player.pause();document.body.classList.remove('no-scroll');resumeMenuMusic();}
+document.getElementById('skipVideo').addEventListener('click',endIntro);
+player.addEventListener('ended',endIntro);
+player.addEventListener('error',endIntro);
+updateMusicControl();
+</script></body></html>

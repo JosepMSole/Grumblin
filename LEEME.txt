@@ -1,0 +1,17 @@
+FECHORÍAS NAVIDEÑAS v0.19 · Disturbing Stories
+
+Partiendo íntegramente de v0.14.
+- Carteles PNG RONDA 1,2,3 COMPLETADA y HAS FALLADO en los resultados de Reloj, Luces y Cambiazo.
+- Grumblin aleatorio (3 celebrando, 3 riéndose) entra desde abajo y oscila suavemente, conservando los lienzos completos 941×1672 sin recortes.
+- En resultados de tercera ronda se sigue mostrando PRÓXIMAMENTE hasta integrar narrativas definitivas.
+- Zoom-out/desenfoque al salir del iframe, espejo de la entrada.
+- Flecha redundante eliminada/oculta en Reloj y Luces: se conserva X.
+- Aviso ¡Eh, tú! con clave localStorage dependiente de versión, una vez en cada nueva versión.
+- La numeración de versión visible en HOME es v0.19.
+
+Actualización v0.19: aviso Eh Tú ilustrado, imágenes Grumblin de introducción y botones gráficos; HAS FALLADO ampliado.
+
+Actualización v0.19: Grumblins de introducción sustituidos; logos HAS FALLADO mayores; stickers de entrada 94% del ancho de lienzo móvil con glow; stickers SIGUIENTE RONDA, SALIR y VOLVER A INTENTAR en pantallas de resultados; logos iniciales elevados y mayor separación con texto.
+
+
+Actualización v0.19: El Banquete Imposible v4 integrado en games/banquete/, con tarjeta panorámica y sticker oficiales, acceso mediante iframe y mismos efectos de transición y retorno al selector que los demás juegos. Cuatro minijuegos disponibles. Los finales narrativos siguen pendientes.
