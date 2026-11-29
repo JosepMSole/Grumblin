@@ -1,0 +1,8 @@
+EL RELOJ ADELANTADO — v9
+
+Cambios sobre v8:
+- Texto inicial: «Supera 3 rondas.» sin duraciones.
+- Fondo animado en loop assets/bgreloj.webm (silenciado, para no duplicar la música).
+- bg.jpg se conserva únicamente como respaldo visual ante incompatibilidades.
+
+Abrir app.html o index.html.

@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#090506">
+<title>El reloj adelantado · Fechorías Navideñas</title>
+<style>
+:root{color-scheme:dark;--gold:#f9cd70;--light:#fff4d0;--green:#b8ff24;--red:#a71117}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#090506;color:var(--light);font-family:Georgia,"Times New Roman",serif}
+body{display:grid;place-items:center;background:radial-gradient(ellipse at center,#321a0e 0%,#090506 67%)}
+button{font:inherit;cursor:pointer;color:inherit}
+.stage{position:relative;width:min(100vw,calc(100dvh * 941 / 1672));aspect-ratio:941/1672;overflow:hidden;isolation:isolate;box-shadow:0 0 45px #0009;touch-action:manipulation;background:#120c0c;container-type:inline-size}
+.layer{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;user-select:none;-webkit-user-drag:none;pointer-events:none}
+.background{z-index:0}.hour{z-index:2;transform-origin:49.95% 49.04%;will-change:transform}.minute{z-index:3;transform-origin:49.95% 49.04%;will-change:transform}.cap{z-index:4}.decor{z-index:5}
+.title-layer{z-index:5}.instructions{z-index:7;transition:filter .2s}.action-art{z-index:7;animation:buttonGlow 2.7s ease-in-out infinite}
+.glow{position:absolute;z-index:1;left:48.5%;top:27.3%;width:3%;height:23%;background:linear-gradient(#bfff09cc,#bfff0944,transparent);transform:translateX(-50%);filter:blur(9px);pointer-events:none;opacity:.4;animation:glow 2s ease-in-out infinite alternate}
+@keyframes glow{to{opacity:.86}}
+/* Ambient luminous breathing on the real art layers, without sweeping bars. */
+.title-layer{animation:titleAmbient 4.8s ease-in-out infinite;will-change:filter}
+.instructions{animation:instructionAmbient 6.6s ease-in-out infinite;will-change:filter}
+@keyframes titleAmbient{0%,100%{filter:brightness(1.02) drop-shadow(0 0 2px rgba(255,185,82,.3))}50%{filter:brightness(1.18) drop-shadow(0 0 8px rgba(255,181,65,.7)) drop-shadow(0 0 4px rgba(255,241,184,.55))}}
+@keyframes instructionAmbient{0%,100%{filter:brightness(1.03) drop-shadow(0 0 2px rgba(178,254,73,.25))}50%{filter:brightness(1.16) drop-shadow(0 0 7px rgba(179,255,70,.65)) drop-shadow(0 0 4px rgba(255,218,125,.38))}}
+.button-aura{position:absolute;z-index:6;left:12%;top:86.4%;width:76%;height:9.4%;pointer-events:none;border-radius:48%;background:radial-gradient(ellipse,rgba(255,230,84,.8) 0%,rgba(255,73,16,.7) 42%,rgba(255,15,0,0) 76%);filter:blur(19px);animation:auraPulse 2.7s ease-in-out infinite}
+@keyframes auraPulse{0%,100%{opacity:.36;transform:scale(.92)}50%{opacity:.96;transform:scale(1.1)}}
+@keyframes buttonGlow{0%,100%{filter:drop-shadow(0 0 5px rgba(255,166,42,.55)) brightness(1.02)}50%{filter:drop-shadow(0 0 20px rgba(255,124,9,1)) drop-shadow(0 0 13px rgba(255,230,61,.95)) brightness(1.33)}}
+.scene{background:url('assets/bg.jpg') center/100% 100% no-repeat;position:absolute;inset:0;transition:filter .75s ease,transform .75s ease;transform-origin:50% 50%}
+.stage.intro-blur .scene,.stage.modal-blur .scene{filter:blur(8px);transform:scale(1.025)}
+.hud{position:absolute;z-index:10;top:14.5%;height:3.5%;display:flex;align-items:center;justify-content:center;white-space:nowrap;font-size:clamp(10px,2.7cqw,24px);font-weight:700;text-shadow:0 2px 5px #000,0 0 4px #000;font-variant-numeric:tabular-nums}
+.hud .value{color:#ffff3d;margin-left:.35em;font-size:1.22em}.round{left:4.1%;width:25%}.timer{right:4%;width:27%;color:#dfff74;font-size:3.6cqw}.timer.low{color:#ff8787}
+.navbtn{position:absolute;z-index:20;top:0.7%;width:9%;aspect-ratio:1;border:2px solid #e6aa50;background:radial-gradient(circle at 45% 30%,#b92222,#410505);border-radius:100%;display:grid;place-items:center;box-shadow:0 2px 9px #000b,inset 0 0 5px #ffc374;color:#fff1cb;font-size:5cqw;line-height:1;transition:transform .15s}.navbtn:active{transform:scale(.91)}.back{display:none!important}.exit{right:2.5%}
+.tap-area{position:absolute;z-index:12;left:13%;top:86.4%;width:74%;height:9.4%;padding:0;border:0;background:transparent;border-radius:100px;touch-action:manipulation}.tap-area:active ~ .action-art{filter:brightness(1.4)}.tap-area:disabled{cursor:default}
+.action-art.pulse{animation:buttonPulse .32s ease-out,buttonGlow 2.7s ease-in-out infinite}@keyframes buttonPulse{50%{transform:scale(.97);filter:brightness(1.65)}}
+.feedback{position:absolute;z-index:15;left:15%;width:70%;top:55%;text-align:center;padding:2.2% 2%;border:2px solid #bc8d35;border-radius:12px;background:#150a0bed;box-shadow:0 7px 25px #000b;text-shadow:0 2px 6px black;font-size:3.9cqw;font-weight:bold;opacity:0;transform:translateY(12px);transition:opacity .2s,transform .2s;pointer-events:none}.feedback.visible{opacity:1;transform:translateY(0)}.feedback.good{color:#e5ff97;border-color:#8bd123}.feedback.bad{color:#ffbbb1;border-color:#f26c4e}
+ .overlay{position:absolute;inset:0;z-index:30;background:#050500bc;display:flex;align-items:center;justify-content:center;padding:0;transition:opacity .3s;isolation:isolate}
+.overlay[hidden]{display:none}
+ .overlay-art{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none;user-select:none}
+.dialog{position:relative;z-index:1;width:78%;max-height:59%;overflow-y:auto;border:0;border-radius:14px;background:transparent;box-shadow:none;padding:2% 0;text-align:center;scrollbar-width:thin}
+.dialog-banner{display:block;width:100%;margin:0 auto 4%}
+.dialog h1{font-size:6.1cqw;line-height:1.08;color:#ffe1a0;text-shadow:0 2px 2px #000,0 0 18px #b34c19;margin:0 0 6%}
+.dialog p{font-family:Arial,sans-serif;font-size:3.8cqw;line-height:1.45;color:#fffef8;text-shadow:0 2px 3px #002f08,0 0 8px #001d04;margin:0 0 5%}
+.dialog strong{color:#ffffff}.dialog .line-break{display:block;margin-top:.45em}
+.dialog .primary,.dialog .secondary{display:block;width:84%;margin-left:auto;margin-right:auto;min-height:12cqw;padding:2%;margin-top:4%;border-radius:11px;border:2px solid #e8aa55;font-size:3.75cqw;font-weight:700;letter-spacing:.05em;background:linear-gradient(#b81d21,#63080b);text-shadow:0 2px 3px #000;box-shadow:inset 0 0 10px #ffc3693a,0 3px 9px #0008}
+.dialog .secondary{background:#102335;border-color:#b99a6c;font-size:3.1cqw;min-height:10cqw}
+.dialog .primary:active,.dialog .secondary:active{transform:scale(.98)}
+.small{font-size:2.30cqw!important;line-height:1.37!important;color:#fff9e5!important;margin:3% auto 0!important;width:max-content;max-width:100%;padding:2.1% 3.2%;border-radius:7px;background:rgba(2,5,3,.94);box-shadow:0 2px 9px rgba(0,0,0,.33)}
+.dialog-text-intro{font-size:3.7cqw!important;line-height:1.28!important;font-weight:600}
+.dialog-text-intro .intro-line{display:block;margin-bottom:3.5%}
+.dialog-text-intro .intro-line:last-child{margin-bottom:0}
+.final-line{display:block;margin:0 0 5%;font-size:3.5cqw;line-height:1.4}
+.final-line:last-child{margin-bottom:0}
+.final-soon{font-family:Georgia,serif;font-weight:900;font-size:5.2cqw;letter-spacing:.04em;color:#fff;text-shadow:0 0 11px #207d0c,0 2px 3px #001e03}
+.win-tint{position:absolute;inset:0;z-index:6;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 49%,#b5fa4888,transparent 52%)}.win-tint.flash{animation:flash .65s ease-out}@keyframes flash{25%{opacity:1}to{opacity:0}}
+.round-success{position:absolute;inset:0;z-index:31;display:grid;place-items:center;background:rgba(0,0,0,.61);isolation:isolate}
+.round-success[hidden]{display:none}
+.round-success-art{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none;user-select:none}
+.round-success-content{position:absolute;left:16%;right:16%;top:34%;height:33%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3%;text-align:center;text-shadow:0 2px 5px #001500,0 0 8px #002500;color:#f8ffe8}
+.round-success-title{font-size:5.6cqw;line-height:1.1;font-weight:900;color:#f5ffad;margin:0}
+.round-success-text{font-family:Arial,sans-serif;font-size:3.4cqw;line-height:1.35;margin:0;max-width:100%;color:#f3ffe4}
+.round-success-button{border:2px solid #d4ff7c;border-radius:10px;background:#092707e6;box-shadow:0 3px 11px #002800a8,inset 0 0 13px #74f71a44;padding:3% 7%;font-size:3.5cqw;font-weight:bold;min-height:11cqw;color:#fff9de;max-width:100%}
+.round-success-button:active{transform:scale(.97)}
+.round-success-leave{font-family:Arial,sans-serif;font-size:2.9cqw;text-decoration:underline;background:transparent;border:0;padding:2%;color:#e2fcd0}
+.round-success-leave[hidden]{display:none}
+@media(prefers-reduced-motion:reduce){.glow,.action-art,.button-aura,.title-layer,.instructions{animation:none}.feedback,.overlay,.scene{transition:none}}
+.back{display:none!important}
+/* v0.15: resultados con títulos ilustrados y Grumblin animado */
+.round-success{overflow:hidden}
+.ds-result-grumblin{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none;user-select:none;z-index:1;transform-origin:50% 100%;animation:dsGrumblinEnter .72s cubic-bezier(.2,.85,.25,1) both,dsGrumblinWiggle 5.1s ease-in-out .72s infinite}
+.round-success-content{z-index:2;top:32.4%;height:34.5%}
+.ds-result-heading{display:block;width:94%;max-height:24%;object-fit:contain;flex-shrink:0;pointer-events:none;animation:dsLogoBreath 3.6s ease-in-out infinite}
+.round-success-title{display:none!important}
+@keyframes dsGrumblinEnter{from{transform:translateY(29%)}to{transform:translateY(0)}}
+@keyframes dsGrumblinWiggle{0%,100%{transform:translateX(0)}25%{transform:translateX(-.7%)}60%{transform:translateX(.7%)}80%{transform:translateX(.2%)}}
+@keyframes dsLogoBreath{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+@media(prefers-reduced-motion:reduce){.ds-result-grumblin,.ds-result-heading{animation:none!important}}
+
+/* v0.16 — portada del minijuego con Grumblin y controles ilustrados */
+#overlay{isolation:isolate;overflow:hidden}
+#overlay .ds-intro-grumblin{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom;pointer-events:none;user-select:none;z-index:1;display:none;animation:dsIntroPop .72s cubic-bezier(.2,.8,.2,1) both}
+#overlay.ds-intro-mode .ds-intro-grumblin{display:block}
+#overlay.ds-intro-mode .dialog{z-index:3}
+#overlay.ds-intro-mode #primary,#overlay.ds-intro-mode #secondary{display:block!important;flex-shrink:0;width:80%;height:12.8cqw;min-height:0;margin:1.2% auto;border:0!important;border-radius:0!important;background-color:transparent!important;background-repeat:no-repeat!important;background-size:contain!important;background-position:center!important;box-shadow:none!important;text-shadow:none!important;color:transparent!important;font-size:0!important;line-height:0!important;padding:0!important;overflow:hidden;transition:transform .15s,filter .15s;filter:drop-shadow(0 2px 3px #0009)}
+#overlay.ds-intro-mode #primary{background-image:url('assets/empezar-sticker.png')!important;height:17cqw}
+#overlay.ds-intro-mode #secondary{background-image:url('assets/volver-fechorias-sticker.png')!important;height:12.8cqw}
+#overlay.ds-intro-mode #primary:hover,#overlay.ds-intro-mode #secondary:hover{filter:brightness(1.2) drop-shadow(0 0 7px #ffdd7280)}
+#overlay.ds-intro-mode #primary:active,#overlay.ds-intro-mode #secondary:active{transform:scale(.97)}
+.ds-result-heading.ds-failed{width:170%!important;max-width:none!important;max-height:40%!important;object-fit:contain!important}
+@keyframes dsIntroPop{from{transform:translateY(12%);opacity:0}to{transform:translateY(0);opacity:1}}
+@media(prefers-reduced-motion:reduce){#overlay .ds-intro-grumblin{animation:none}}
+
+#overlay.ds-intro-mode .dialog{max-height:66%;overflow:visible}
+
+/* v0.18 · controles ornamentales y portada mejorada */
+#overlay.ds-intro-mode #primary,#overlay.ds-intro-mode #secondary{
+  width:94cqw!important;max-width:none!important;align-self:center!important;
+  min-height:0!important;height:25cqw!important;margin:0 auto!important;
+  flex-shrink:0!important;overflow:visible!important;
+  border:0!important;background-color:transparent!important;
+  background-size:contain!important;background-position:center!important;
+  background-repeat:no-repeat!important;font-size:0!important;color:transparent!important;
+  box-shadow:none!important;filter:drop-shadow(0 0 9px rgba(255,201,83,.63));
+  animation:ds17ButtonShine 2.8s ease-in-out infinite;touch-action:manipulation
+}
+#overlay.ds-intro-mode #secondary{height:20cqw!important;animation-delay:-1.4s}
+#overlay.ds-intro-mode #primary:focus-visible,#overlay.ds-intro-mode #secondary:focus-visible,
+.ds17-sticker-button:focus-visible{outline:2px solid #ffefb7;outline-offset:1px}
+.ds17-sticker-button{
+ width:91cqw!important;max-width:none!important;min-height:0!important;height:22cqw!important;
+ display:block!important;align-self:center!important;flex-shrink:0!important;
+ border:0!important;border-radius:0!important;padding:0!important;margin:0 auto!important;
+ font-size:0!important;color:transparent!important;text-shadow:none!important;
+ box-shadow:none!important;background-color:transparent!important;background-repeat:no-repeat!important;
+ background-position:center!important;background-size:contain!important;
+ filter:drop-shadow(0 0 7px #e9a44566);touch-action:manipulation
+}
+.ds17-sticker-button[data-ds17-action="next"]{background-image:url('assets/results/siguiente-ronda.png')!important}
+.ds17-sticker-button[data-ds17-action="retry"]{background-image:url('assets/results/volver-a-intentar.png')!important}
+.ds17-sticker-button[data-ds17-action="exit"]{background-image:url('assets/results/salir.png')!important}
+.ds17-sticker-button:active{transform:scale(.96)}
+.ds17-sticker-button:hover{filter:brightness(1.15) drop-shadow(0 0 10px #f7d17999)}
+@keyframes ds17ButtonShine{0%,100%{filter:brightness(1) drop-shadow(0 0 6px #dca5426e)}50%{filter:brightness(1.22) drop-shadow(0 0 13px #ffe79bb3)}}
+@media(prefers-reduced-motion:reduce){#overlay.ds-intro-mode #primary,#overlay.ds-intro-mode #secondary{animation:none!important}}
+
+/* Alineación: logo más alto, instrucciones separadas, barra de opciones de ancho móvil */
+#overlay.ds-intro-mode .dialog{overflow:visible!important;max-height:none!important;width:94%!important;left:auto!important;right:auto!important;padding:0!important;gap:1.5cqw!important}
+#overlay.ds-intro-mode .dialog-banner{width:91%!important;max-height:16cqw!important;object-fit:contain!important;margin:0 auto 2.5cqw!important}
+#overlay.ds-intro-mode .dialog p{margin:0 auto 2.5cqw!important}
+#overlay.ds-intro-mode .dialog .small{display:none!important}
+.round-success .ds-result-heading.ds-failed{width:185%!important;max-width:none!important;max-height:47%!important}
+.round-success-content{overflow:visible!important}
+.round-success-content .ds17-sticker-button{height:18.5cqw!important;width:83cqw!important}
+
+#overlay.ds-intro-mode .dialog{transform:translateY(-2.5cqw)!important}
+
+
+/* v0.18 · ajustes finales de botones y pantalla de fallo */
+#overlay.ds-intro-mode #primary,
+#overlay.ds-intro-mode #secondary{
+  position:relative!important;left:50%!important;transform:translateX(-50%)!important;
+  margin:0!important;max-width:none!important;border:0!important;border-radius:0!important;
+  background-size:contain!important;background-position:center!important;background-repeat:no-repeat!important;
+  filter:brightness(1) drop-shadow(0 0 10px rgba(255,194,74,.58)) drop-shadow(0 0 3px rgba(0,0,0,.82))!important;
+  animation:ds18IntroPulse 1.85s ease-in-out infinite!important;
+}
+#overlay.ds-intro-mode #primary{width:96cqw!important;height:24.5cqw!important;}
+#overlay.ds-intro-mode #secondary{width:84cqw!important;height:17.8cqw!important;animation-delay:-.9s!important;}
+#overlay.ds-intro-mode #primary:hover,
+#overlay.ds-intro-mode #secondary:hover{filter:brightness(1.28) drop-shadow(0 0 18px rgba(255,236,154,.88)) drop-shadow(0 0 8px rgba(255,183,66,.55))!important}
+#overlay.ds-intro-mode #primary:active,
+#overlay.ds-intro-mode #secondary:active{transform:translateX(-50%) scale(.97)!important}
+@keyframes ds18IntroPulse{
+  0%,100%{transform:translateX(-50%) scale(1);filter:brightness(1) drop-shadow(0 0 10px rgba(255,194,74,.58)) drop-shadow(0 0 3px rgba(0,0,0,.82))}
+  50%{transform:translateX(-50%) scale(1.03);filter:brightness(1.42) drop-shadow(0 0 22px rgba(255,241,171,.96)) drop-shadow(0 0 9px rgba(255,198,84,.72))}
+}
+#overlay.ds-intro-mode .dialog{top:45.9%!important;gap:1.9cqw!important}
+#overlay.ds-intro-mode .dialog-banner{margin:0 auto 3.6cqw!important}
+#overlay.ds-intro-mode .dialog p{margin:0 auto 3.2cqw!important}
+.round-success-content{left:8%!important;right:8%!important;top:31.6%!important;height:38.5%!important;gap:1.75cqw!important;overflow:visible!important}
+.ds-result-heading{position:relative!important;left:50%!important;transform:translateX(-50%)!important;width:92%!important;max-height:20%!important}
+.round-success-text{max-width:90%!important;font-size:3.12cqw!important;line-height:1.33!important;margin:0 auto .3cqw!important}
+.round-success-content .ds17-sticker-button{position:relative!important;left:50%!important;transform:translateX(-50%)!important;margin:0!important;display:block!important}
+.round-success-content .ds17-sticker-button:active{transform:translateX(-50%) scale(.96)!important}
+.round-success-content .ds17-sticker-button[data-ds17-action="next"],
+.round-success-content .ds17-sticker-button[data-ds17-action="retry"]{width:74cqw!important;height:16.8cqw!important}
+.round-success-content .ds17-sticker-button[data-ds17-action="exit"]{width:54cqw!important;height:13.6cqw!important}
+.round-success.ds-fail-layout .round-success-content{top:26.1%!important;height:43.8%!important;gap:1.45cqw!important}
+.round-success.ds-fail-layout .ds-result-heading{width:148%!important;max-height:28%!important}
+.round-success.ds-fail-layout .round-success-text{max-width:86%!important;font-size:3.0cqw!important;line-height:1.27!important;margin-top:.8cqw!important}
+.round-success.ds-fail-layout .ds17-sticker-button[data-ds17-action="retry"]{width:72cqw!important;height:16.5cqw!important;margin-top:1cqw!important}
+.round-success.ds-fail-layout .ds17-sticker-button[data-ds17-action="exit"]{width:49cqw!important;height:12.8cqw!important;margin-top:.4cqw!important}
+@media(prefers-reduced-motion:reduce){#overlay.ds-intro-mode #primary,#overlay.ds-intro-mode #secondary{animation:none!important}}
+
+
+/* v0.20 – plantilla única para las pantallas iniciales de las cuatro fechorías.
+   Posicionamiento sobre el lienzo 941x1672 y centrado real respecto al viewport del juego. */
+#overlay.ds-intro-mode .dialog {
+ position:absolute!important;inset:0!important;left:0!important;right:0!important;top:0!important;
+ width:100%!important;height:100%!important;max-height:none!important;
+ display:block!important;overflow:visible!important;margin:0!important;padding:0!important;
+ transform:none!important;border:0!important;background:transparent!important;box-shadow:none!important;
+}
+#overlay.ds-intro-mode .dialog-banner {
+ position:absolute!important;left:50%!important;top:29.0%!important;
+ transform:translateX(-50%)!important;width:81%!important;height:10%!important;max-width:none!important;max-height:none!important;
+ object-fit:contain!important;margin:0!important;padding:0!important;
+}
+#overlay.ds-intro-mode #dialogText {
+ position:absolute!important;left:10%!important;right:10%!important;top:41%!important;
+ width:80%!important;height:10.8%!important;max-width:none!important;max-height:none!important;
+ margin:0!important;padding:0!important;display:flex!important;flex-direction:column!important;
+ justify-content:center!important;align-items:center!important;text-align:center!important;
+ color:#fff!important;font:600 3.45cqw/1.34 Arial,sans-serif!important;
+ text-shadow:0 2px 4px #001500,0 0 6px #000!important;
+ white-space:pre-line!important;
+}
+#overlay.ds-intro-mode #dialogText .intro-line,
+#overlay.ds-intro-mode #dialogText .line {display:block!important;margin:0 0 .35cqw!important;}
+#overlay.ds-intro-mode #dialogText .intro-line:last-child,
+#overlay.ds-intro-mode #dialogText .line:last-child {margin-bottom:0!important;}
+#overlay.ds-intro-mode #primary,
+#overlay.ds-intro-mode #secondary {
+ position:absolute!important;left:50%!important;right:auto!important;
+ display:block!important;max-width:none!important;min-height:0!important;
+ margin:0!important;padding:0!important;align-self:auto!important;
+ border:0!important;border-radius:0!important;background-color:transparent!important;
+ background-repeat:no-repeat!important;background-position:center!important;background-size:contain!important;
+ box-shadow:none!important;color:transparent!important;font-size:0!important;text-shadow:none!important;
+ touch-action:manipulation;z-index:10!important;overflow:visible!important;
+ animation:ds20StickerGlow 2.15s ease-in-out infinite!important;
+}
+#overlay.ds-intro-mode #primary {top:53.2%!important;width:92cqw!important;height:18.8cqw!important;}
+#overlay.ds-intro-mode #secondary {top:63.9%!important;width:76cqw!important;height:14.5cqw!important;animation-delay:-1.1s!important;}
+#overlay.ds-intro-mode #primary:active,#overlay.ds-intro-mode #secondary:active{
+ animation:none!important;transform:translateX(-50%) scale(.96)!important;
+}
+#overlay.ds-intro-mode .ds-intro-grumblin{
+ position:absolute!important;inset:auto 0 0!important;bottom:0!important;
+ width:100%!important;height:62%!important;max-height:none!important;
+ object-fit:contain!important;object-position:center bottom!important;display:block!important;z-index:2!important;
+ pointer-events:none!important;user-select:none!important;
+ animation:dsIntroPop .72s cubic-bezier(.2,.8,.2,1) both!important;
+}
+#overlay.ds-intro-mode .dialog .small {display:none!important;}
+@keyframes ds20StickerGlow {
+ 0%,100%{transform:translateX(-50%) scale(1);filter:brightness(1.04) drop-shadow(0 0 7px #e4a74e92)}
+ 50%{transform:translateX(-50%) scale(1.028);filter:brightness(1.4) drop-shadow(0 0 17px #ffe5a9d6)}
+}
+@media(prefers-reduced-motion:reduce){
+ #overlay.ds-intro-mode #primary,#overlay.ds-intro-mode #secondary,#overlay.ds-intro-mode .ds-intro-grumblin{animation:none!important}
+ #overlay.ds-intro-mode #primary,#overlay.ds-intro-mode #secondary{transform:translateX(-50%)!important}
+}
+
+
+/* v0.22 · Pantalla final: geometría de EL GRAN CAMBIAZO */
+#roundSuccess.ds22-result{overflow:hidden!important;isolation:isolate}
+#roundSuccess.ds22-result .round-success-content{
+ position:absolute!important;inset:0!important;left:0!important;right:0!important;
+ top:0!important;width:100%!important;height:100%!important;
+ display:block!important;margin:0!important;padding:0!important;overflow:visible!important;
+ max-width:none!important;transform:none!important;z-index:3!important;
+}
+#roundSuccess.ds22-result .ds-result-heading{
+ position:absolute!important;left:50%!important;top:24.2%!important;
+ width:70%!important;height:17%!important;max-width:none!important;max-height:none!important;
+ object-fit:contain!important;margin:0!important;transform:translateX(-50%)!important;
+ animation:ds22TitleBreath 3.6s ease-in-out infinite!important;
+}
+#roundSuccess.ds22-result .round-success-title{display:none!important}
+#roundSuccess.ds22-result .round-success-text{
+ position:absolute!important;left:8%!important;top:41.1%!important;
+ width:84%!important;max-width:none!important;height:7.2%!important;
+ margin:0!important;padding:0!important;display:flex!important;
+ align-items:center!important;justify-content:center!important;
+ font:400 3.12cqw/1.32 Arial,sans-serif!important;color:#fff!important;
+ text-align:center!important;text-shadow:0 2px 5px #001500,0 0 8px #002500!important;
+}
+#roundSuccess.ds22-result #nextRound,#roundSuccess.ds22-result #leaveRound{
+ position:absolute!important;left:50%!important;right:auto!important;
+ margin:0!important;padding:0!important;display:block!important;z-index:4!important;
+ border:0!important;max-width:none!important;min-height:0!important;
+ transform:translateX(-50%)!important;
+ background-position:center!important;background-repeat:no-repeat!important;background-size:contain!important;
+ font-size:0!important;color:transparent!important;text-shadow:none!important;
+ box-shadow:none!important;
+}
+#roundSuccess.ds22-result #nextRound{top:49.5%!important;width:74cqw!important;height:16.8cqw!important}
+#roundSuccess.ds22-result #leaveRound{top:59.3%!important;width:52cqw!important;height:13.6cqw!important}
+#roundSuccess.ds22-result #nextRound:active,#roundSuccess.ds22-result #leaveRound:active{transform:translateX(-50%) scale(.96)!important}
+#roundSuccess.ds22-result .ds-result-grumblin{
+ position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+ object-fit:contain!important;object-position:center bottom!important;pointer-events:none!important;
+ z-index:1!important;transform-origin:50% 100%!important;
+}
+#roundSuccess.ds22-result.ds-fail-layout .ds-result-heading{
+ top:18.8%!important;width:118%!important;height:21%!important;left:50%!important;
+}
+#roundSuccess.ds22-result.ds-fail-layout .round-success-text{top:41.1%!important;font-size:3.02cqw!important}
+@keyframes ds22TitleBreath{
+ 0%,100%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(1.045)}
+}
+@media(prefers-reduced-motion:reduce){#roundSuccess.ds22-result .ds-result-heading{animation:none!important;transform:translateX(-50%)!important}}
+
+/* v0.22 · 130% logo EMPEZAR y Grumblin de intro al 150%, sin deformación */
+#overlay.ds-intro-mode .ds-intro-grumblin{
+ inset:auto!important;left:-25%!important;bottom:0!important;width:150%!important;height:150%!important;
+ max-width:none!important;max-height:none!important;object-fit:contain!important;
+ object-position:center bottom!important;pointer-events:none!important;
+}
+#overlay.ds-intro-mode #primary{
+ width:96cqw!important;height:19.3cqw!important;
+ background-size:130% auto!important;overflow:visible!important;
+}
+
+/* v0.23 – solo portada inicial; restablece los botones y escala Grumblin al 115%. */
+#overlay.ds-intro-mode #primary{
+  width:92cqw!important;height:18.8cqw!important;
+  background-size:contain!important;overflow:visible!important;
+}
+#overlay.ds-intro-mode .ds-intro-grumblin{
+  inset:auto!important;left:-7.5%!important;right:auto!important;bottom:0!important;
+  width:115%!important;height:115%!important;max-width:none!important;max-height:none!important;
+  object-fit:contain!important;object-position:center bottom!important;
+}
+/* Desktop panorámico: decoración solo en los márgenes externos del lienzo vertical. */
+@media (min-width:768px) and (min-aspect-ratio:4/5){
+  html,body{background:#090403 url('assets/bg-desktop.jpg') center center / cover no-repeat fixed!important;}
+}
+/* v0.24: acción final sin asset nuevo. */
+#roundSuccess.ds22-result #nextRound:not(.ds17-sticker-button){color:#ffe0a2!important;background:linear-gradient(#5d200e,#210906)!important;border:1px solid #efb65b!important;border-radius:12px!important;text-shadow:0 0 9px #ff9f46!important;box-shadow:0 0 17px #e89b4f88!important;width:55%!important;height:6%!important;animation:ds024glow 2.8s ease-in-out infinite}
+@keyframes ds024glow{50%{filter:brightness(1.4);box-shadow:0 0 32px #ffb85ba0}}
+</style>
+</head>
+<body>
+<main class="stage intro-blur" id="stage" aria-label="El reloj adelantado: minijuego">
+<div class="scene" id="scene">
+<video class="layer background" id="clockBackground" autoplay muted loop playsinline webkit-playsinline preload="auto" poster="assets/bg.jpg" aria-hidden="true" disablepictureinpicture>
+  <source src="assets/bgreloj.webm" type="video/webm">
+</video>
+<div class="glow" aria-hidden="true"></div>
+<img class="layer hour" id="hour" src="assets/aguja_horas.png" alt="">
+<img class="layer minute" id="minute" src="assets/aguja_minutos.png" alt="">
+<img class="layer cap" src="assets/centro.png" alt="">
+<img class="layer decor title-layer" src="assets/titulo.png" alt="">
+<img class="layer instructions" src="assets/instruccion.png" alt="">
+<div class="button-aura" aria-hidden="true"></div>
+<img class="layer action-art" id="actionArt" src="assets/btn_ahora.png" alt="">
+<div class="win-tint" id="winTint"></div>
+<button class="navbtn back" id="back" aria-label="Volver">‹</button>
+<button class="navbtn exit" id="exit" aria-label="Salir">×</button>
+<div class="hud round">RONDA <span class="value" id="roundValue">1/3</span></div>
+<div class="hud timer" id="timerHud">⌛ <span id="timer">00:35</span></div>
+<button class="tap-area" id="now" aria-label="¡Ahora! Detener las agujas" disabled></button>
+<div class="feedback" id="feedback" aria-live="polite"></div>
+</div><!-- scene -->
+<section class="round-success ds22-result" id="roundSuccess" hidden aria-live="polite" aria-label="Aviso de ronda o estado">
+  <img class="round-success-art" src="assets/splatterbox2.png" alt="">
+  <img class="ds-result-grumblin" id="dsResultGrumblin" src="assets/results/grumblin-success-1.png" alt="Grumblin" aria-hidden="true">
+<div class="round-success-content"><img class="ds-result-heading" id="dsResultHeading" src="assets/results/result-success-1.png" alt="Ronda completada">
+    <h2 class="round-success-title" id="roundSuccessTitle">RONDA 1<br>¡SUPERADA!</h2>
+    <p class="round-success-text" id="roundSuccessText">¡Maldita precisión!<br>El Grumblin exige que adelantes<br>todavía más el reloj.</p>
+    <button class="round-success-button" id="nextRound">SIGUIENTE RONDA</button>
+    <button class="round-success-leave" id="leaveRound">SALIR</button>
+  </div>
+</section>
+<section class="overlay ds-intro-mode" id="overlay" aria-live="polite">
+  <img class="overlay-art" src="assets/splatterbox2.png" alt="">
+<img class="ds-intro-grumblin" src="assets/grumblin-intro.png" alt="" aria-hidden="true">
+  <div class="dialog">
+    <img class="dialog-banner" src="assets/intro_banner.png" alt="El reloj adelantado">
+    <p class="dialog-text-intro" id="dialogText"><span class="intro-line">El Grumblin quiere<br>adelantar la medianoche.</span><span class="intro-line">Detén las dos agujas<br>cuando apunten a las XII.</span><span class="intro-line">Supera 3 rondas.</span></p>
+    <button class="primary" id="primary">EMPEZAR</button>
+    <button class="secondary" id="secondary">VOLVER A FECHORÍAS</button>
+    <p class="small" id="dialogFoot">La precisión será más exigente en cada ronda.<br>Un fallo resta 1,5 segundos.</p>
+  </div>
+</section>
+</main>
+<script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id);
+const stage=$('stage');
+const clockBackground=$('clockBackground');
+function tryBackgroundVideo(){if(clockBackground.paused){const p=clockBackground.play();if(p&&p.catch)p.catch(()=>{});}}
+clockBackground.addEventListener('error',()=>{clockBackground.style.display='none';clockBackground.parentElement.style.backgroundImage="url('assets/bg.jpg')";clockBackground.parentElement.style.backgroundSize='100% 100%';});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)tryBackgroundVideo();});
+tryBackgroundVideo();
+const hour=$('hour'),minute=$('minute'),now=$('now'),roundSuccess=$('roundSuccess'),overlay=$('overlay'),feedback=$('feedback'),timer=$('timer'),timerHud=$('timerHud'),roundValue=$('roundValue'),art=$('actionArt'),winTint=$('winTint');
+const rounds=[{duration:35,period:3.3,minuteTolerance:7,hourTolerance:7},{duration:20,period:1.65,minuteTolerance:5.5,hourTolerance:5.5},{duration:20,period:0.95,minuteTolerance:6,hourTolerance:6}];
+let direction=1,round=0,playing=false,startAt=0,remaining=35,penalty=0,raf=0,lock=false,primaryAction=null,secondaryAction=null;
+const voice=new Audio();voice.preload='auto';let lastError=-1,lastHit=-1;
+// Dedicated effect channels: no impact on spoken lines or background music.
+const effectPaths={ding:'assets/audio/ding.mp3',dong:'assets/audio/dong.mp3',dung:'assets/audio/dung.mp3'};
+const activeEffects=new Set();
+function playSfx(kind){const audio=new Audio(effectPaths[kind]);audio.volume=.85;activeEffects.add(audio);const cleanup=()=>activeEffects.delete(audio);audio.addEventListener('ended',cleanup,{once:true});audio.addEventListener('error',cleanup,{once:true});const promise=audio.play();if(promise?.catch)promise.catch(cleanup)}
+const music=new Audio('assets/GRUMBLINCHRISTMAS__2_reloj.mp3');music.loop=true;music.volume=.42;music.preload='auto';
+function startMusic(){if(music.paused){const p=music.play();if(p&&p.catch)p.catch(()=>{})}}
+function stopMusic(){music.pause();try{music.currentTime=0}catch(e){}}
+function duckMusic(){music.volume=.22}
+function restoreMusic(){music.volume=.42}
+voice.addEventListener('ended',restoreMusic);voice.addEventListener('error',restoreMusic);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)music.pause();else if(!overlay.hidden||playing||!roundSuccess.hidden)startMusic()});
+function stopVoice(){voice.pause();try{voice.currentTime=0}catch(e){} restoreMusic()}
+function playVoice(kind){
+ const total=kind==='error'?15:5; const previous=kind==='error'?lastError:lastHit; let next=Math.floor(Math.random()*total);
+ if(next===previous)next=(next+1+Math.floor(Math.random()*(total-1)))%total; if(kind==='error')lastError=next;else lastHit=next;
+ stopVoice(); duckMusic(); voice.src='assets/audio/'+kind+'_'+String(next+1).padStart(2,'0')+'.mp3'; voice.load(); const attempt=voice.play(); if(attempt&&typeof attempt.catch==='function')attempt.catch(()=>{});
+}
+function setHands(a,b){minute.style.transform=`rotate(${a}deg)`;hour.style.transform=`rotate(${b}deg)`}
+function handAngles(seconds){
+ const phase=seconds/rounds[round].period;
+ return [direction*(phase*360+90),direction*(phase*120+30)];
+}
+function angleDistance(a){return Math.abs(((a+180)%360+360)%360-180)}
+function showFeedback(t,good){feedback.textContent=t;feedback.className='feedback visible '+(good?'good':'bad');clearTimeout(feedback._tid);feedback._tid=setTimeout(()=>feedback.classList.remove('visible'),850)}
+function sound(freq=500,ms=100){try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;const ctx=sound.ctx||(sound.ctx=new AC());if(ctx.state==='suspended')ctx.resume();const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type='sine';osc.frequency.setValueAtTime(freq,ctx.currentTime);gain.gain.setValueAtTime(.06,ctx.currentTime);gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+ms/1000);osc.connect(gain);gain.connect(ctx.destination);osc.start();osc.stop(ctx.currentTime+ms/1000)}catch(e){}}
+function dialog(text,primaryLabel,onPrimary,secondaryLabel,onSecondary,foot=''){playing=false;now.disabled=true;cancelAnimationFrame(raf);roundSuccess.hidden=true;$('dialogText').classList.toggle('dialog-text-intro',text.includes('intro-line'));$('dialogText').innerHTML=text;$('primary').textContent=primaryLabel;$('secondary').textContent=secondaryLabel;overlay.classList.toggle('ds-intro-mode',primaryLabel==='EMPEZAR');$('dialogFoot').innerHTML=foot;primaryAction=onPrimary;secondaryAction=onSecondary;stage.classList.add('modal-blur');overlay.hidden=false;}
+function showSplat(title,text,nextLabel,nextCb,leaveLabel='SALIR',leaveCb=goBack,showLeave=true){playing=false;now.disabled=true;cancelAnimationFrame(raf);overlay.hidden=true;$('roundSuccessTitle').innerHTML=title;
+const dsFailed=/TIEMPO|AGOTADO|FALLAD/i.test(title);
+const dsCompletedRound=/RONDA 3/i.test(title)?3:Math.min(3,Math.max(1,round + (dsFailed?1:0)));
+const dsHeading=$('dsResultHeading'),dsGrumblin=$('dsResultGrumblin');
+dsHeading.src=dsFailed?'assets/results/result-fail.png':`assets/results/result-success-${dsCompletedRound}.png`;
+dsHeading.classList.toggle('ds-failed',dsFailed);dsHeading.alt=dsFailed?'Has fallado':`Ronda ${dsCompletedRound} completada`;
+roundSuccess.classList.toggle('ds-fail-layout',dsFailed);
+const dsSet=dsFailed?'fail':'success';
+const dsIndex=1+Math.floor(Math.random()*3);
+dsGrumblin.src=`assets/results/grumblin-${dsSet}-${dsIndex}.png`;
+dsGrumblin.style.animation='none';void dsGrumblin.offsetWidth;dsGrumblin.style.animation='';
+$('roundSuccessText').innerHTML=text;$('nextRound').textContent=nextLabel;$('leaveRound').textContent=leaveLabel;$('nextRound').dataset.ds17Action=/REINTENTAR|INTENTAR/i.test(nextLabel)?'retry':/SIGUIENTE/i.test(nextLabel)?'next':'';
+$('nextRound').classList.toggle('ds17-sticker-button',!!$('nextRound').dataset.ds17Action);
+$('leaveRound').dataset.ds17Action=/SALIR/i.test(leaveLabel)?'exit':'';
+$('leaveRound').classList.toggle('ds17-sticker-button',!!$('leaveRound').dataset.ds17Action);$('leaveRound').hidden=!showLeave;$('nextRound').onclick=nextCb;$('leaveRound').onclick=leaveCb;stage.classList.add('modal-blur');roundSuccess.hidden=false;}
+function goBack(){stopVoice();stopMusic();if(window.parent!==window){try{window.parent.postMessage({type:'fechorias:minigame-exit',game:'reloj'},'*');return}catch(e){}} location.href='../../app.html#choose';}
+function startRound(){
+ startMusic();stopVoice();stage.classList.remove('intro-blur','modal-blur');overlay.hidden=true;roundSuccess.hidden=true;feedback.classList.remove('visible');roundValue.textContent=`${round+1}/3`;remaining=rounds[round].duration;timer.textContent='00:'+String(rounds[round].duration).padStart(2,'0');timerHud.classList.remove('low');now.disabled=false;lock=false;playing=true;penalty=0;direction=round===0?1:round===1?-1:(Math.random()<.5?1:-1);startAt=performance.now();
+ function frame(nowMs){if(!playing)return;const r=rounds[round],secs=(nowMs-startAt)/1000;remaining=Math.max(0,r.duration-secs-penalty);timer.textContent='00:'+String(Math.ceil(remaining)).padStart(2,'0');timerHud.classList.toggle('low',remaining<=5);
+ const [minDegrees,hourDegrees]=handAngles(secs);setHands(minDegrees,hourDegrees);
+ if(remaining<=0){stopVoice();playSfx('dong');showSplat('¡TIEMPO AGOTADO!','El reloj se ha salido con la suya.<br>El Grumblin exige otro intento.','REINTENTAR RONDA',startRound,'SALIR',goBack,true);return}
+ raf=requestAnimationFrame(frame)} raf=requestAnimationFrame(frame);
+}
+function stopHands(){if(!playing||lock)return;const time=(performance.now()-startAt)/1000,r=rounds[round];const [minDegrees,hourDegrees]=handAngles(time);
+ if(angleDistance(minDegrees)<=r.minuteTolerance&&angleDistance(hourDegrees)<=r.hourTolerance){
+ playing=false;now.disabled=true;cancelAnimationFrame(raf);setHands(0,0);winTint.classList.remove('flash');void winTint.offsetWidth;winTint.classList.add('flash');showFeedback('¡CAMPANADA PERFECTA!',true);playSfx('ding');playVoice('acierto');
+ setTimeout(()=>{if(round===2){try{window.parent!==window&&window.parent.postMessage({type:'fechorias:minigame-complete',game:'reloj'},'*')}catch(e){};showSplat('RONDA 3 ¡SUPERADA!','Las doce campanadas han sonado antes de tiempo...<br>Descubre qué ha ocurrido en la mansión.','VER DESENLACE',()=>{stopVoice();stopMusic();if(window.parent!==window)window.parent.postMessage({type:'fechorias:narrative-open',game:'reloj'},'*');else location.href='../../finales/reloj.html?return=../app.html#home';},'SALIR',goBack,true);}else{round++;showSplat(`RONDA ${round}<br>¡SUPERADA!`,'¡Maldita precisión!<br>El Grumblin exige que adelantes<br>todavía más el reloj.','SIGUIENTE RONDA',startRound,'SALIR',goBack,true)}} ,900);
+ }else{playSfx('dung');showFeedback('¡CASI! ESPERA A LAS XII',false);playVoice('error');lock=true;penalty+=1.5;setTimeout(()=>{lock=false},270)}
+ art.classList.remove('pulse');void art.offsetWidth;art.classList.add('pulse');
+}
+$('primary').addEventListener('click',()=>{startMusic();primaryAction?.()}); $('secondary').addEventListener('click',()=>secondaryAction?.()); now.addEventListener('click',stopHands); $('back').addEventListener('click',goBack); $('exit').addEventListener('click',goBack);
+dialog('<span class="intro-line">El Grumblin quiere<br>adelantar la medianoche.</span><span class="intro-line">Detén las dos agujas<br>cuando apunten a las XII.</span><span class="intro-line">Supera 3 rondas.</span>','EMPEZAR',()=>{round=0;startRound()},'VOLVER A FECHORÍAS',goBack,'La precisión será más exigente en cada ronda.<br>Un fallo resta 1,5 segundos.');
+})();
+</script>
+</body>
+</html>
