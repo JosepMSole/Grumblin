@@ -1,0 +1,6 @@
+EL BANQUETE IMPOSIBLE v3
+R1: 3 ingredientes, memorizar 2 s, cocinar 4 s.
+R2: 4 ingredientes, memorizar 3 s, cocinar 6 s.
+R3: 5 ingredientes, memorizar 3 s, cocinar 7 s.
+Parrilla siempre llena con los 9 ingredientes. Música loop nueva.
+Se conserva el fondo de vídeo, las voces permitidas del Grumblin y las acciones iframe.

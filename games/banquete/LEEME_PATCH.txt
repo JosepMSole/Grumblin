@@ -1,0 +1,8 @@
+EL BANQUETE IMPOSIBLE · PATCH v3 → v4
+
+1. Descomprime este ZIP.
+2. Copia app.html, index.html y la carpeta assets dentro de la carpeta de tu v3.
+3. Acepta sustituir app.html e index.html y combinar la carpeta assets (no borres sus demás archivos).
+4. Abre index.html o app.html.
+
+Cambios: HAS FALLADO más pequeño, fade 0,5 s de receta, tictac a 3 segundos y Grumblin de éxito o fracaso al finalizar rondas.
