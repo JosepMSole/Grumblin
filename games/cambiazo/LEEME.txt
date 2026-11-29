@@ -1,0 +1,10 @@
+EL GRAN CAMBIAZO v7 — minijuego independiente (abrir index.html o app.html).
+Ronda 1: 10 segundos, 4×4, 4 parejas.
+Ronda 2: 18 segundos, 5×5, 7 parejas.
+Ronda 3: 23 segundos, 6×6, 10 parejas.
+Audio: assets/audio/GRUMBLINCHRISTMAS__5_regalos.mp3, 15 voces de error y 5 de acierto.
+Cuando termina una ronda: ding.mp3 si se supera; dong.mp3 si se agota el tiempo.
+Las voces se eligen aleatoriamente sin repetir la anterior de cada categoría.
+La música se atenúa mientras habla Grumblin y vuelve suavemente a 50 %.
+Los efectos musicales de pulsación de los regalos siguen siendo sintéticos.
+Se conservan las tarjetas grises neutrales, el sticker del título y la compatibilidad standalone/iframe.

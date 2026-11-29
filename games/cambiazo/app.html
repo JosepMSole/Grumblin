@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><meta name="theme-color" content="#13070b"><title>El Gran Cambiazo v7 · Fechorías Navideñas</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#0b070a;color:#fff6e5;font-family:Georgia,"Times New Roman",serif}body{display:grid;place-items:center;background:radial-gradient(ellipse,#24120a,#030204)}button{font:inherit;cursor:pointer;color:inherit}.stage{position:relative;width:min(100vw,calc(100dvh * 941 / 1672));aspect-ratio:941/1672;overflow:hidden;isolation:isolate;container-type:inline-size;background:#150808;box-shadow:0 0 50px #000c}.scene{position:absolute;inset:0;background:url('assets/bg.jpg') center/100% 100% no-repeat;transition:filter .55s ease,transform .55s ease}.stage.blurred .scene{filter:blur(8px) brightness(.62);transform:scale(1.025)}.title{position:absolute;top:.8%;left:3%;width:94%;height:auto;pointer-events:none;filter:drop-shadow(0 0 9px #ed8b2648);animation:glow 5s ease-in-out infinite}.instruction{position:absolute;left:4%;width:92%;bottom:4.8%;height:auto;pointer-events:none;filter:drop-shadow(0 0 6px #fdb34855)}.hud{position:absolute;top:15.55%;width:24%;height:3%;display:flex;align-items:center;justify-content:center;text-shadow:0 2px 4px #000;font-family:Georgia,serif;font-size:3.15cqw;font-weight:bold;white-space:nowrap;padding-top:.42cqw;line-height:1}.hud.round{left:9%}.hud.timer{right:9%;color:#dcfb8c}.hud.timer.urgent{color:#ff7b6b;animation:urgent .65s infinite}.subtitle{position:absolute;top:19.55%;left:0;right:0;text-align:center;font-size:5.2cqw;font-weight:bold;text-shadow:0 2px 6px black;background:linear-gradient(90deg,transparent,#050505a3 20%,#050505ba 50%,#050505a3 80%,transparent);padding:.65% 1%;letter-spacing:.02em}.subtitle strong{color:#d0ff75;font-size:1.08em}.board-region{position:absolute;left:4%;right:4%;top:25%;bottom:20.6%;display:grid;place-items:center}.board{position:relative;width:100%;aspect-ratio:1;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));grid-template-rows:repeat(var(--n),minmax(0,1fr));background:radial-gradient(ellipse at center,#150e0e66,#0006);border:1px solid #c48c3244;border-radius:3%;box-shadow:inset 0 0 22px #0009,0 0 15px #0004;overflow:visible}.board::before{content:'';position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(to right,#efbf4b10 1px,transparent 1px),linear-gradient(to bottom,#efbf4b10 1px,transparent 1px);background-size:calc(100% / var(--n)) calc(100% / var(--n));border-radius:inherit}.gift{position:relative;border:0;outline-offset:0;background:none;padding:0;display:flex;align-items:center;justify-content:center;min-width:0;min-height:0;touch-action:manipulation;z-index:1;transition:filter .18s,transform .18s,opacity .3s;cursor:pointer}.gift img{width:100%;height:100%;object-fit:contain;pointer-events:none;user-select:none;-webkit-user-drag:none;filter:drop-shadow(0 3px 2px #000b)}.gift:active{transform:scale(.92)}.gift.selected{z-index:3;transform:scale(1.09);filter:drop-shadow(0 0 6px #ffe881) drop-shadow(0 0 9px #d9ff72)}.gift.selected:before{content:'';position:absolute;inset:6%;border:2px solid #fff5a5;border-radius:14%;box-shadow:0 0 10px #e6ff71;pointer-events:none}.gift.success{z-index:4;filter:drop-shadow(0 0 10px #fff6a8) drop-shadow(0 0 18px #f0ff77) drop-shadow(0 0 34px #95ff3b);transform:scale(1.12)}.gift.success::after{content:'';position:absolute;inset:4%;border-radius:16%;border:3px solid rgba(245,255,160,.92);box-shadow:0 0 18px #f5ff99,0 0 34px #a8ff4f,inset 0 0 14px rgba(255,255,210,.45);pointer-events:none}.gift.matched{opacity:0;transform:scale(.18) rotate(12deg);pointer-events:none}.gift.wrong{animation:shake .3s ease}.gift.filler{opacity:.92;pointer-events:none;filter:drop-shadow(0 2px 2px #0009) saturate(.82)}.board.flash{animation:boardflash .5s ease}.nav{position:absolute;right:3.5%;top:1%;z-index:8;width:9%;aspect-ratio:1;border:2px solid #f0b96c;border-radius:50%;background:radial-gradient(circle at 40% 30%,#b7281c,#380405);font-family:Arial,sans-serif;font-weight:800;font-size:5cqw;box-shadow:0 2px 9px #000b}.nav:active{transform:scale(.93)}.overlay{position:absolute;z-index:20;inset:0;background:#050300bb;display:flex;align-items:center;justify-content:center}.overlay[hidden]{display:none}.splat{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none}.overlay-sticker{position:absolute;z-index:1;top:34.4%;left:13%;width:74%;height:auto;filter:drop-shadow(0 0 8px #f0a23c66);pointer-events:none}.overlay-sticker[hidden]{display:none}.overlay.has-sticker .dialog{top:42%;height:24%}.overlay.has-sticker .dialog h1{display:none}.dialog h1[hidden]{display:none}.dialog{position:absolute;top:37%;left:16%;right:16%;height:29%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3%;text-align:center}.dialog h1{font-size:5cqw;line-height:1.08;color:#ebffb7;text-shadow:0 2px 9px #001300;margin:0}.dialog p{font:3.5cqw/1.35 Arial,sans-serif;max-width:100%;margin:1% 0;color:white;text-shadow:0 2px 4px #000;white-space:pre-line}.dialog button{width:90%;min-height:11cqw;border-radius:10px;border:2px solid #e4b05c;background:linear-gradient(#b52422,#5f0a0e);font-size:3.6cqw;font-weight:bold;box-shadow:inset 0 0 9px #ffde634a,0 4px 8px #0008;padding:2%}.dialog button.secondary{background:#132a23;border-color:#af986d;font-size:3.1cqw;min-height:9cqw}.spark{position:absolute;z-index:12;width:17%;aspect-ratio:1;border-radius:50%;border:4px solid #f5ffa1;box-shadow:0 0 22px #f5ff94,0 0 40px #98ff31;pointer-events:none;animation:spark .72s forwards;transform:translate(-50%,-50%)}.spark.spark2{width:24%;border-width:2px;opacity:.9;animation-duration:.88s;box-shadow:0 0 16px #fffec9,0 0 52px #b8ff53}.message{position:absolute;bottom:11.45%;left:8%;right:8%;text-align:center;color:#fff7ae;font:700 3.1cqw/1.1 Arial,sans-serif;text-shadow:0 0 8px #000,0 2px 3px #000;min-height:4.7%;padding:.4% 2%;pointer-events:none;background:linear-gradient(90deg,transparent,#0505057a 20%,#050505a6 50%,#0505057a 80%,transparent)}@keyframes glow{50%{filter:brightness(1.13) drop-shadow(0 0 10px #efb34188)}}@keyframes urgent{50%{opacity:.45}}@keyframes shake{25%{transform:translateX(-8%)}75%{transform:translateX(8%)}}@keyframes boardflash{0%{filter:brightness(1)}35%{filter:brightness(2.05) saturate(1.35)}100%{filter:brightness(1)}}@keyframes spark{from{opacity:1;transform:translate(-50%,-50%) scale(.1)}to{opacity:0;transform:translate(-50%,-50%) scale(2.35)}}@media(prefers-reduced-motion:reduce){.title,.hud.timer.urgent{animation:none}.scene,.gift{transition:none}}
+.back{display:none!important}
+/* v0.15: Grumblin y títulos gráficos para resultados; introducción sin cambios */
+.overlay{overflow:hidden}
+.overlay .ds-result-grumblin{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;z-index:1;pointer-events:none;transform-origin:50% 100%;animation:dsGrumblinEnter .72s cubic-bezier(.2,.85,.25,1) both,dsGrumblinWiggle 5.1s ease-in-out .72s infinite}
+.overlay .ds-result-grumblin[hidden],.overlay .ds-result-heading[hidden]{display:none!important}
+.overlay .ds-result-heading{position:absolute;top:31%;left:17%;width:66%;height:10.5%;object-fit:contain;z-index:3;pointer-events:none;animation:dsLogoBreath 3.6s ease-in-out infinite}
+.overlay.ds-result-mode .dialog{z-index:4;top:42%;height:23.5%}
+.overlay.ds-result-mode #dlgTitle{display:none!important}
+.overlay.ds-result-mode .overlay-sticker{display:none!important}
+@keyframes dsGrumblinEnter{from{transform:translateY(29%)}to{transform:translateY(0)}}
+@keyframes dsGrumblinWiggle{0%,100%{transform:translateX(0)}25%{transform:translateX(-.7%)}60%{transform:translateX(.7%)}80%{transform:translateX(.2%)}}
+@keyframes dsLogoBreath{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+@media(prefers-reduced-motion:reduce){.ds-result-grumblin,.ds-result-heading{animation:none!important}}
+
+/* v0.16 — portada del minijuego con Grumblin y controles ilustrados */
+#overlay{isolation:isolate;overflow:hidden}
+#overlay .ds-intro-grumblin{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom;pointer-events:none;user-select:none;z-index:1;display:none;animation:dsIntroPop .72s cubic-bezier(.2,.8,.2,1) both}
+#overlay.ds-intro-mode .ds-intro-grumblin{display:block}
+#overlay.ds-intro-mode .dialog{z-index:3}
+#overlay.ds-intro-mode #primary,#overlay.ds-intro-mode #secondary{display:block!important;flex-shrink:0;width:80%;height:12.8cqw;min-height:0;margin:1.2% auto;border:0!important;border-radius:0!important;background-color:transparent!important;background-repeat:no-repeat!important;background-size:contain!important;background-position:center!important;box-shadow:none!important;text-shadow:none!important;color:transparent!important;font-size:0!important;line-height:0!important;padding:0!important;overflow:hidden;transition:transform .15s,filter .15s;filter:drop-shadow(0 2px 3px #0009)}
+#overlay.ds-intro-mode #primary{background-image:url('assets/empezar-sticker.png')!important;height:17cqw}
+#overlay.ds-intro-mode #secondary{background-image:url('assets/volver-fechorias-sticker.png')!important;height:12.8cqw}
+#overlay.ds-intro-mode #primary:hover,#overlay.ds-intro-mode #secondary:hover{filter:brightness(1.2) drop-shadow(0 0 7px #ffdd7280)}
+#overlay.ds-intro-mode #primary:active,#overlay.ds-intro-mode #secondary:active{transform:scale(.97)}
+.ds-result-heading.ds-failed{width:170%!important;max-width:none!important;max-height:40%!important;object-fit:contain!important}
+@keyframes dsIntroPop{from{transform:translateY(12%);opacity:0}to{transform:translateY(0);opacity:1}}
+@media(prefers-reduced-motion:reduce){#overlay .ds-intro-grumblin{animation:none}}
+
+#overlay .ds-result-heading.ds-failed{left:-16%!important;width:132%!important;height:20%!important;top:26.8%!important}
+
+/* v0.18 · controles ornamentales y portada mejorada */
+#overlay.ds-intro-mode #primary,#overlay.ds-intro-mode #secondary{
+  width:94cqw!important;max-width:none!important;align-self:center!important;
+  min-height:0!important;height:25cqw!important;margin:0 auto!important;
+  flex-shrink:0!important;overflow:visible!important;
+  border:0!important;background-color:transparent!important;
+  background-size:contain!important;background-position:center!important;
+  background-repeat:no-repeat!important;font-size:0!important;color:transparent!important;
+  box-shadow:none!important;filter:drop-shadow(0 0 9px rgba(255,201,83,.63));
+  animation:ds17ButtonShine 2.8s ease-in-out infinite;touch-action:manipulation
+}
+#overlay.ds-intro-mode #secondary{height:20cqw!important;animation-delay:-1.4s}
+#overlay.ds-intro-mode #primary:focus-visible,#overlay.ds-intro-mode #secondary:focus-visible,
+.ds17-sticker-button:focus-visible{outline:2px solid #ffefb7;outline-offset:1px}
+.ds17-sticker-button{
+ width:91cqw!important;max-width:none!important;min-height:0!important;height:22cqw!important;
+ display:block!important;align-self:center!important;flex-shrink:0!important;
+ border:0!important;border-radius:0!important;padding:0!important;margin:0 auto!important;
+ font-size:0!important;color:transparent!important;text-shadow:none!important;
+ box-shadow:none!important;background-color:transparent!important;background-repeat:no-repeat!important;
+ background-position:center!important;background-size:contain!important;
+ filter:drop-shadow(0 0 7px #e9a44566);touch-action:manipulation
+}
+.ds17-sticker-button[data-ds17-action="next"]{background-image:url('assets/results/siguiente-ronda.png')!important}
+.ds17-sticker-button[data-ds17-action="retry"]{background-image:url('assets/results/volver-a-intentar.png')!important}
+.ds17-sticker-button[data-ds17-action="exit"]{background-image:url('assets/results/salir.png')!important}
+.ds17-sticker-button:active{transform:scale(.96)}
+.ds17-sticker-button:hover{filter:brightness(1.15) drop-shadow(0 0 10px #f7d17999)}
+@keyframes ds17ButtonShine{0%,100%{filter:brightness(1) drop-shadow(0 0 6px #dca5426e)}50%{filter:brightness(1.22) drop-shadow(0 0 13px #ffe79bb3)}}
+@media(prefers-reduced-motion:reduce){#overlay.ds-intro-mode #primary,#overlay.ds-intro-mode #secondary{animation:none!important}}
+
+#overlay.ds-intro-mode .overlay-sticker{top:30.8%!important}
+#overlay.ds-intro-mode .dialog{top:38.5%!important;height:28%!important;left:3%!important;right:3%!important;gap:0!important}
+#overlay.ds-intro-mode #dlgText{margin:0 auto 2.2cqw!important;max-width:85%!important}
+#overlay .ds-result-heading.ds-failed{left:-21%!important;width:142%!important;height:24%!important;top:25.3%!important}
+#overlay.ds-result-mode .dialog{left:5%!important;right:5%!important;top:40%!important;height:28%!important;gap:0!important}
+#overlay.ds-result-mode .dialog p{margin:0 auto 2cqw!important}
+#overlay.ds-result-mode .ds17-sticker-button{height:19.5cqw!important;width:88cqw!important}
+
+
+/* v0.18 · ajustes finales de botones y pantallas de resultado */
+#overlay.ds-intro-mode #primary,
+#overlay.ds-intro-mode #secondary{
+  position:relative!important;left:50%!important;transform:translateX(-50%)!important;
+  margin:0!important;max-width:none!important;
+  filter:brightness(1) drop-shadow(0 0 10px rgba(255,194,74,.58)) drop-shadow(0 0 3px rgba(0,0,0,.82))!important;
+  animation:ds18IntroPulse 1.85s ease-in-out infinite!important;
+}
+#overlay.ds-intro-mode #primary{width:96cqw!important;height:24.5cqw!important}
+#overlay.ds-intro-mode #secondary{width:84cqw!important;height:17.8cqw!important;animation-delay:-.9s!important}
+#overlay.ds-intro-mode #primary:hover,
+#overlay.ds-intro-mode #secondary:hover{filter:brightness(1.28) drop-shadow(0 0 18px rgba(255,236,154,.88)) drop-shadow(0 0 8px rgba(255,183,66,.55))!important}
+#overlay.ds-intro-mode #primary:active,
+#overlay.ds-intro-mode #secondary:active{transform:translateX(-50%) scale(.97)!important}
+@keyframes ds18IntroPulse{
+  0%,100%{transform:translateX(-50%) scale(1);filter:brightness(1) drop-shadow(0 0 10px rgba(255,194,74,.58)) drop-shadow(0 0 3px rgba(0,0,0,.82))}
+  50%{transform:translateX(-50%) scale(1.03);filter:brightness(1.42) drop-shadow(0 0 22px rgba(255,241,171,.96)) drop-shadow(0 0 9px rgba(255,198,84,.72))}
+}
+#overlay.ds-intro-mode .overlay-sticker{top:27.8%!important}
+#overlay.ds-intro-mode .dialog{top:45.2%!important;height:28%!important;gap:1.8cqw!important}
+#overlay.ds-intro-mode .dialog p{margin:0 auto 3.0cqw!important}
+.overlay.ds-result-mode .dialog{left:8%!important;right:8%!important;top:38.5%!important;height:30.2%!important;gap:1.55cqw!important}
+.overlay.ds-result-mode #dlgText{max-width:90%!important;font-size:3.12cqw!important;line-height:1.32!important;margin:0 auto .7cqw!important}
+.overlay.ds-result-mode .ds-result-heading{left:50%!important;transform:translateX(-50%)!important;width:70%!important;height:auto!important;top:24.2%!important;max-height:17%!important}
+.overlay.ds-result-mode .ds17-sticker-button{position:relative!important;left:50%!important;transform:translateX(-50%)!important;margin:0!important;display:block!important}
+.overlay.ds-result-mode .ds17-sticker-button:active{transform:translateX(-50%) scale(.96)!important}
+.overlay.ds-result-mode .ds17-sticker-button[data-ds17-action="next"],
+.overlay.ds-result-mode .ds17-sticker-button[data-ds17-action="retry"]{width:74cqw!important;height:16.8cqw!important}
+.overlay.ds-result-mode .ds17-sticker-button[data-ds17-action="exit"]{width:52cqw!important;height:13.6cqw!important}
+.overlay.ds-fail-layout .dialog{top:36.2%!important;height:33.4%!important;gap:1.25cqw!important}
+.overlay.ds-fail-layout #dlgText{max-width:86%!important;font-size:3.02cqw!important;line-height:1.27!important;margin-top:1cqw!important}
+.overlay.ds-fail-layout .ds-result-heading{width:118%!important;top:18.8%!important;max-height:21%!important}
+.overlay.ds-fail-layout .ds17-sticker-button[data-ds17-action="retry"]{margin-top:.95cqw!important}
+@media(prefers-reduced-motion:reduce){#overlay.ds-intro-mode #primary,#overlay.ds-intro-mode #secondary{animation:none!important}}
+
+
+/* v0.20 – plantilla única para las pantallas iniciales de las cuatro fechorías.
+   Posicionamiento sobre el lienzo 941x1672 y centrado real respecto al viewport del juego. */
+#overlay.ds-intro-mode .dialog {
+ position:absolute!important;inset:0!important;left:0!important;right:0!important;top:0!important;
+ width:100%!important;height:100%!important;max-height:none!important;
+ display:block!important;overflow:visible!important;margin:0!important;padding:0!important;
+ transform:none!important;border:0!important;background:transparent!important;box-shadow:none!important;
+}
+#overlay.ds-intro-mode .dialog-banner {
+ position:absolute!important;left:50%!important;top:29.0%!important;
+ transform:translateX(-50%)!important;width:81%!important;height:10%!important;max-width:none!important;max-height:none!important;
+ object-fit:contain!important;margin:0!important;padding:0!important;
+}
+#overlay.ds-intro-mode #dialogText,
+#overlay.ds-intro-mode #dlgText {
+ position:absolute!important;left:10%!important;right:10%!important;top:41%!important;
+ width:80%!important;height:10.8%!important;max-width:none!important;max-height:none!important;
+ margin:0!important;padding:0!important;display:flex!important;flex-direction:column!important;
+ justify-content:center!important;align-items:center!important;text-align:center!important;
+ color:#fff!important;font:600 3.45cqw/1.34 Arial,sans-serif!important;
+ text-shadow:0 2px 4px #001500,0 0 6px #000!important;
+ white-space:pre-line!important;
+}
+#overlay.ds-intro-mode #dialogText .intro-line,
+#overlay.ds-intro-mode #dialogText .line {display:block!important;margin:0 0 .35cqw!important;}
+#overlay.ds-intro-mode #dialogText .intro-line:last-child,
+#overlay.ds-intro-mode #dialogText .line:last-child {margin-bottom:0!important;}
+#overlay.ds-intro-mode #primary,
+#overlay.ds-intro-mode #secondary {
+ position:absolute!important;left:50%!important;right:auto!important;
+ display:block!important;max-width:none!important;min-height:0!important;
+ margin:0!important;padding:0!important;align-self:auto!important;
+ border:0!important;border-radius:0!important;background-color:transparent!important;
+ background-repeat:no-repeat!important;background-position:center!important;background-size:contain!important;
+ box-shadow:none!important;color:transparent!important;font-size:0!important;text-shadow:none!important;
+ touch-action:manipulation;z-index:10!important;overflow:visible!important;
+ animation:ds20StickerGlow 2.15s ease-in-out infinite!important;
+}
+#overlay.ds-intro-mode #primary {top:53.2%!important;width:92cqw!important;height:18.8cqw!important;}
+#overlay.ds-intro-mode #secondary {top:63.9%!important;width:76cqw!important;height:14.5cqw!important;animation-delay:-1.1s!important;}
+#overlay.ds-intro-mode #primary:active,#overlay.ds-intro-mode #secondary:active{
+ animation:none!important;transform:translateX(-50%) scale(.96)!important;
+}
+#overlay.ds-intro-mode .ds-intro-grumblin{
+ position:absolute!important;inset:auto 0 0!important;bottom:0!important;
+ width:100%!important;height:62%!important;max-height:none!important;
+ object-fit:contain!important;object-position:center bottom!important;display:block!important;z-index:2!important;
+ pointer-events:none!important;user-select:none!important;
+ animation:dsIntroPop .72s cubic-bezier(.2,.8,.2,1) both!important;
+}
+#overlay.ds-intro-mode .dialog .small {display:none!important;}
+@keyframes ds20StickerGlow {
+ 0%,100%{transform:translateX(-50%) scale(1);filter:brightness(1.04) drop-shadow(0 0 7px #e4a74e92)}
+ 50%{transform:translateX(-50%) scale(1.028);filter:brightness(1.4) drop-shadow(0 0 17px #ffe5a9d6)}
+}
+@media(prefers-reduced-motion:reduce){
+ #overlay.ds-intro-mode #primary,#overlay.ds-intro-mode #secondary,#overlay.ds-intro-mode .ds-intro-grumblin{animation:none!important}
+ #overlay.ds-intro-mode #primary,#overlay.ds-intro-mode #secondary{transform:translateX(-50%)!important}
+}
+
+/* Cambiazo coloca su sticker fuera del bloque de botones: se alinea con la misma plantilla. */
+#overlay.ds-intro-mode .overlay-sticker {
+ position:absolute!important;top:29%!important;left:50%!important;
+ transform:translateX(-50%)!important;width:81%!important;height:10%!important;
+ max-height:none!important;object-fit:contain!important;margin:0!important;
+}
+#overlay.ds-intro-mode .dialog #dlgText {top:41%!important;}
+#overlay.ds-intro-mode .dialog h1 {display:none!important;}
+
+/* v0.22 · 130% logo EMPEZAR y Grumblin de intro al 150%, sin deformación */
+#overlay.ds-intro-mode .ds-intro-grumblin{
+ inset:auto!important;left:-25%!important;bottom:0!important;width:150%!important;height:150%!important;
+ max-width:none!important;max-height:none!important;object-fit:contain!important;
+ object-position:center bottom!important;pointer-events:none!important;
+}
+#overlay.ds-intro-mode #primary{
+ width:96cqw!important;height:19.3cqw!important;
+ background-size:130% auto!important;overflow:visible!important;
+}
+
+/* v0.23 – solo portada inicial; restablece los botones y escala Grumblin al 115%. */
+#overlay.ds-intro-mode #primary{
+  width:92cqw!important;height:18.8cqw!important;
+  background-size:contain!important;overflow:visible!important;
+}
+#overlay.ds-intro-mode .ds-intro-grumblin{
+  inset:auto!important;left:-7.5%!important;right:auto!important;bottom:0!important;
+  width:115%!important;height:115%!important;max-width:none!important;max-height:none!important;
+  object-fit:contain!important;object-position:center bottom!important;
+}
+/* Desktop panorámico: decoración solo en los márgenes externos del lienzo vertical. */
+@media (min-width:768px) and (min-aspect-ratio:4/5){
+  html,body{background:#090403 url('assets/bg-desktop.jpg') center center / cover no-repeat fixed!important;}
+}
+</style></head><body><main class="stage blurred" id="stage"><div class="scene"><img class="title" src="assets/title.png" alt="El Gran Cambiazo"><div class="hud round" id="round">RONDA 1/3</div><div class="hud timer" id="timer">00:10</div><div class="subtitle" id="subtitle">CAMBIAZOS: <strong>0 / 4</strong></div><div class="board-region"><div class="board" id="board" role="group" aria-label="Regalos"></div></div><div class="message" id="message"></div><img class="instruction" src="assets/instructions.png" alt="Toca cada regalo original y su versión Grumblin"><button class="nav" id="exit" aria-label="Salir">×</button></div><section class="overlay" id="overlay"><img class="ds-intro-grumblin" src="assets/grumblin-intro.png" alt="" aria-hidden="true"><img class="splat" src="assets/splatterbox2.png" alt=""><img class="overlay-sticker" id="boxSticker" src="assets/overlay-title.png" alt="El Gran Cambiazo" hidden><img class="ds-result-grumblin" id="dsResultGrumblin" src="assets/results/grumblin-success-1.png" alt="Grumblin" aria-hidden="true" hidden><img class="ds-result-heading" id="dsResultHeading" src="assets/results/result-success-1.png" alt="Ronda completada" hidden><div class="dialog"><h1 id="dlgTitle">¡EL GRAN CAMBIAZO!</h1><p id="dlgText">Toca primero un
+regalo original
+y luego su versión Grumblin
+para cambiarlos.</p><button id="primary">EMPEZAR</button><button class="secondary" id="secondary">VOLVER A FECHORÍAS</button></div></section></main>
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id),stage=$('stage'),board=$('board'),overlay=$('overlay'),subtitle=$('subtitle'),timer=$('timer'),primary=$('primary'),secondary=$('secondary'),boxSticker=$('boxSticker');
+const LEVELS=[{grid:4,pairs:4,seconds:10},{grid:5,pairs:7,seconds:18},{grid:6,pairs:10,seconds:23}];
+const FILLERS=[1,2,3];
+let level=0,matched=0,selection=null,running=false,deadline=0,raf=0,wrongLock=false;let audioCtx=null;
+function sound(kind){try{audioCtx ||= new (window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();const now=audioCtx.currentTime;function note(hz,start,duration,type='sine',gain=.075){const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=type;o.frequency.setValueAtTime(hz,now+start);g.gain.setValueAtTime(.001,now+start);g.gain.exponentialRampToValueAtTime(gain,now+start+.015);g.gain.exponentialRampToValueAtTime(.001,now+start+duration);o.connect(g).connect(audioCtx.destination);o.start(now+start);o.stop(now+start+duration+.01)}if(kind==='good'){note(720,0,.18,'sine',.09);note(1060,.1,.26,'sine',.085);note(1420,.22,.34,'triangle',.08)}else if(kind==='bad'){note(245,0,.13,'triangle');note(185,.12,.23,'triangle')}else if(kind==='win'){[523,659,784,1046].forEach((n,i)=>note(n,i*.12,.42))}else note(440,0,.1)}catch(e){}}
+
+const music=new Audio('assets/audio/GRUMBLINCHRISTMAS__5_regalos.mp3');
+music.loop=true;music.preload='auto';music.volume=.5;
+const sfx={ding:new Audio('assets/audio/ding.mp3'),dong:new Audio('assets/audio/dong.mp3')};
+let voice=null,lastVoice={error:0,acierto:0},duckTimer=0;
+function setMusicVolume(target){
+  clearInterval(duckTimer);
+  duckTimer=setInterval(()=>{const diff=target-music.volume;
+    if(Math.abs(diff)<.012){music.volume=target;clearInterval(duckTimer)}
+    else music.volume=Math.max(0,Math.min(1,music.volume+Math.sign(diff)*Math.min(Math.abs(diff),.045)));
+  },35);
+}
+function stopVoice(){if(voice){voice.onended=null;voice.onerror=null;voice.pause();voice.currentTime=0;voice=null;}setMusicVolume(.5)}
+function startMusic(){if(music.paused)music.play().catch(()=>{});}
+function effect(which){const el=sfx[which];if(!el)return;el.pause();el.currentTime=0;el.play().catch(()=>{})}
+function say(which){
+  stopVoice();
+  // v0.14: frases exclusivas del reloj descartadas del pool de este minijuego.
+  const pool=which==='error'?[3,6,7,8,9,11,13,14]:[1,2,5];
+  const available=pool.filter(n=>n!==lastVoice[which]);
+  const n=available[Math.floor(Math.random()*available.length)];
+  lastVoice[which]=n;
+  const el=new Audio(`assets/audio/${which}_${String(n).padStart(2,'0')}.mp3`);
+  voice=el;el.preload='auto';el.volume=1;
+  setMusicVolume(.17);
+  const finish=()=>{if(voice===el){voice=null;setMusicVolume(.5)}};
+  el.onended=finish;el.onerror=finish;
+  el.play().catch(finish);
+}
+
+function shuffle(array){for(let i=array.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[array[i],array[j]]=[array[j],array[i]]}return array}
+function showDialog(title,text,action,label='CONTINUAR',other='VOLVER A FECHORÍAS',opts={}){running=false;cancelAnimationFrame(raf);stage.classList.add('blurred');$('dlgTitle').textContent=title;$('dlgText').textContent=text;primary.textContent=label;primary.onclick=action;secondary.textContent=other;secondary.onclick=leave;const ds17Action=(str)=>/SIGUIENTE RONDA/i.test(str)?'next':/REINTENTAR RONDA|VOLVER A INTENTAR/i.test(str)?'retry':/^SALIR$/i.test(str)?'exit':'';
+for(const [btn,labelText] of [[primary,label],[secondary,other]]){
+ const kind=ds17Action(labelText);
+ btn.dataset.ds17Action=kind;btn.classList.toggle('ds17-sticker-button',!!kind);
+}const dsFailure=opts.resultType==='fail';
+const dsResult=opts.resultType==='success'||opts.resultType==='fail';
+const dsHeading=$('dsResultHeading'),dsGrumblin=$('dsResultGrumblin');
+dsHeading.hidden=!dsResult;dsGrumblin.hidden=!dsResult;
+overlay.classList.toggle('ds-result-mode',dsResult);overlay.classList.toggle('ds-intro-mode',!dsResult&&label==='EMPEZAR');overlay.classList.toggle('ds-fail-layout',dsResult&&dsFailure);
+if(dsResult){secondary.dataset.ds17Action='exit';secondary.classList.add('ds17-sticker-button');}
+if(dsResult){
+const dsRound=opts.resultRound||level+1;
+dsHeading.src=dsFailure?'assets/results/result-fail.png':`assets/results/result-success-${dsRound}.png`;
+dsHeading.classList.toggle('ds-failed',dsFailure);dsHeading.alt=dsFailure?'Has fallado':`Ronda ${dsRound} completada`;
+dsGrumblin.src=`assets/results/grumblin-${dsFailure?'fail':'success'}-${1+Math.floor(Math.random()*3)}.png`;
+dsGrumblin.style.animation='none';void dsGrumblin.offsetWidth;dsGrumblin.style.animation='';
+}
+boxSticker.hidden=dsResult||!opts.showSticker;$('dlgTitle').hidden=!!opts.showSticker;overlay.classList.toggle('has-sticker',!!opts.showSticker);overlay.hidden=false}
+function hideDialog(){overlay.hidden=true;stage.classList.remove('blurred')}
+function leave(){running=false;cancelAnimationFrame(raf);stopVoice();music.pause();if(window.parent!==window){window.parent.postMessage({type:'fechorias:minigame-exit',game:'cambiazo'},'*')}else if(history.length>1){history.back()}else{showDialog('FECHORÍAS NAVIDEÑAS','Abre Fechorías Navideñas para elegir otro juego.',()=>startRound(0),'VOLVER A JUGAR','REINICIAR');secondary.onclick=()=>startRound(0)}}
+function emitCompletion(){if(window.parent!==window)window.parent.postMessage({type:'fechorias:minigame-complete',game:'cambiazo'},'*')}
+function pack(levelData){const total=levelData.grid*levelData.grid;const slots=shuffle(Array.from({length:total},(_,i)=>i));const ids=shuffle(Array.from({length:levelData.pairs},(_,i)=>i%5+1));const active=shuffle(ids.flatMap((id,pair)=>[{id,pair,variant:'original'},{id,pair,variant:'grumblin'}]));const fillersNeeded=Math.max(0,total-active.length);const fillers=Array.from({length:fillersNeeded},(_,i)=>({variant:'grey',greyId:FILLERS[i%FILLERS.length],pair:-1,id:0}));return shuffle(active.concat(fillers)).map((card,i)=>({...card,slot:slots[i]}))}
+function startRound(index){stopVoice();startMusic();level=index;matched=0;selection=null;wrongLock=false;const cfg=LEVELS[level];board.innerHTML='';board.style.setProperty('--n',cfg.grid);$('round').textContent=`RONDA ${level+1}/3`;$('message').textContent='';subtitle.innerHTML=`CAMBIAZOS: <strong>${matched} / ${cfg.pairs}</strong>`;for(const c of pack(cfg)){const btn=document.createElement('button');btn.type='button';btn.className='gift'+(c.variant==='grey'?' filler':'');btn.style.gridColumn=`${c.slot%cfg.grid+1}`;btn.style.gridRow=`${Math.floor(c.slot/cfg.grid)+1}`;if(c.variant==='grey'){btn.setAttribute('aria-hidden','true');btn.tabIndex=-1;btn.style.pointerEvents='none'}else{btn.setAttribute('aria-label',`Regalo ${c.id} ${c.variant==='original'?'original':'Grumblin'}`);btn.dataset.pair=c.pair;btn.dataset.id=c.id;btn.dataset.variant=c.variant;btn.addEventListener('click',()=>choose(btn))}const img=new Image();img.src=c.variant==='grey'?`assets/gifts/gift_grey_${String(c.greyId).padStart(2,'0')}.png`:`assets/gifts/gift_${String(c.id).padStart(2,'0')}_${c.variant}.png`;img.alt='';btn.append(img);board.append(btn)}hideDialog();running=true;deadline=performance.now()+cfg.seconds*1000;tick()}
+function makeSpark(x,y,cls=''){const s=document.createElement('span');s.className='spark '+cls;s.style.left=x/board.offsetWidth*100+'%';s.style.top=y/board.offsetHeight*100+'%';board.append(s);setTimeout(()=>s.remove(),950)}
+function flashPair(a,b){board.classList.remove('flash');void board.offsetWidth;board.classList.add('flash');for(const el of [a,b]){const x=el.offsetLeft+el.offsetWidth/2,y=el.offsetTop+el.offsetHeight/2;makeSpark(x,y,'');makeSpark(x,y,'spark2');el.classList.add('success');setTimeout(()=>el.classList.remove('success'),240)}}
+function choose(el){if(!running||wrongLock||el.classList.contains('matched')||el.classList.contains('filler'))return;if(!selection){if(el.dataset.variant!=='original'){el.classList.add('wrong');$('message').textContent='¡PRIMERO EL ORIGINAL!';sound('bad');setTimeout(()=>el.classList.remove('wrong'),330);return}selection=el;el.classList.add('selected');$('message').textContent='AHORA ELIGE SU VERSIÓN GRUMBLIN';sound('tap');return}if(selection===el){selection.classList.remove('selected');selection=null;$('message').textContent='';return}if(el.dataset.variant==='grumblin'&&el.dataset.id===selection.dataset.id){const first=selection;first.classList.remove('selected');selection=null;sound('good');flashPair(first,el);$('message').textContent='¡CAMBIAZO REALIZADO!';setTimeout(()=>{first.classList.add('matched');el.classList.add('matched');},210);matched++;subtitle.innerHTML=`CAMBIAZOS: <strong>${matched} / ${LEVELS[level].pairs}</strong>`;if(matched===LEVELS[level].pairs){running=false;cancelAnimationFrame(raf);effect('ding');setTimeout(()=>{if(level===2){emitCompletion();showDialog('¡FECHORÍA COMPLETADA!','Los regalos han sido sustituidos. Descubre qué contienen realmente.',()=>{stopVoice();music.pause();if(window.parent!==window)window.parent.postMessage({type:'fechorias:narrative-open',game:'cambiazo'},'*');else location.href='../../finales/cambiazo.html?return=../app.html#home';},'VER DESENLACE','SALIR',{resultType:'success',resultRound:3});say('acierto')}else{showDialog(`¡RONDA ${level+1} SUPERADA!`,'El Grumblin se frota las manos...\n¡Aún quedan regalos por corromper!',()=>startRound(level+1),'SIGUIENTE RONDA','VOLVER A FECHORÍAS',{resultType:'success',resultRound:level+1});say('acierto')}} ,620)}return}wrongLock=true;el.classList.add('wrong');selection.classList.add('wrong');sound('bad');$('message').textContent='¡NO ES SU PAREJA!';const old=selection;setTimeout(()=>{old.classList.remove('selected','wrong');el.classList.remove('wrong');selection=null;wrongLock=false},330)}
+function tick(){if(!running)return;const remain=Math.max(0,deadline-performance.now());const s=Math.ceil(remain/1000);timer.textContent=`${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;timer.classList.toggle('urgent',s<=7);if(remain<=0){running=false;timer.textContent='00:00';effect('dong');showDialog('¡TIEMPO AGOTADO!','El Grumblin no ha podido hacer todos los cambiazos. ¡Vuelve a intentarlo!',()=>startRound(level),'REINTENTAR RONDA','VOLVER A FECHORÍAS',{resultType:'fail',resultRound:level+1});say('error');return}raf=requestAnimationFrame(tick)}
+$('exit').onclick=leave;showDialog('¡EL GRAN CAMBIAZO!','Toca primero un regalo original y luego\nsu versión Grumblin para cambiarlos.',()=>startRound(0),'EMPEZAR','VOLVER A FECHORÍAS',{showSticker:true});document.addEventListener('visibilitychange',()=>{if(document.hidden&&running){running=false;cancelAnimationFrame(raf);stopVoice();music.pause();showDialog('PARTIDA EN PAUSA','Se ha interrumpido la partida. Puedes repetir la ronda sin penalización.',()=>startRound(level),'REINICIAR RONDA')}});
+})();
+</script></body></html>
