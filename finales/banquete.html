@@ -92,7 +92,7 @@ function typeFrame(now){
   if(progress>=1){finishTyping();return}
   raf=requestAnimationFrame(typeFrame);
 }
-function finishTyping(){cancelAnimationFrame(raf);drawChars(totalChars);typing=false;els.buttonLabel.textContent=index===SCENES.length-1?'VOLVER AL INICIO':'CONTINUAR';}
+function finishTyping(){cancelAnimationFrame(raf);drawChars(totalChars);typing=false;els.buttonLabel.textContent=index===SCENES.length-1?'VOLVER A FECHORÍAS':'CONTINUAR';}
 function setProgress(){els.progress.replaceChildren();SCENES.forEach((_,i)=>{const x=document.createElement('span');if(i===index)x.classList.add('active');els.progress.append(x)});els.progress.setAttribute('aria-label',`Escena ${index+1} de ${SCENES.length}`)}
 function switchTo(i){
   if(transitioning)return;transitioning=true;
@@ -127,8 +127,8 @@ function returnToFechorias(){
 
   const configured=new URLSearchParams(location.search).get('return');
   if(configured){location.assign(configured);return;}
-  if(/\/games\/[^/]+\//.test(location.pathname)){location.assign('../../app.html#home');return;}
-  location.assign('../app.html#home');
+  if(/\/games\/[^/]+\//.test(location.pathname)){location.assign('../../app.html#choose');return;}
+  location.assign('../app.html#choose');
 }
 els.skip.addEventListener('click',finishTyping);
 document.addEventListener('keydown',event=>{if(event.key==='ArrowRight'||event.key===' '){if(event.target.tagName==='BUTTON')return;event.preventDefault();els.next.click()}else if(event.key==='ArrowLeft'&&!transitioning&&index>0)switchTo(index-1)});

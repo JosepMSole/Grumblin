@@ -312,29 +312,45 @@ button{font:inherit;cursor:pointer;color:inherit}
 #roundSuccess.ds22-result #nextRound:not(.ds17-sticker-button){color:#ffe0a2!important;background:linear-gradient(#5d200e,#210906)!important;border:1px solid #efb65b!important;border-radius:12px!important;text-shadow:0 0 9px #ff9f46!important;box-shadow:0 0 17px #e89b4f88!important;width:55%!important;height:6%!important;animation:ds024glow 2.8s ease-in-out infinite}
 @keyframes ds024glow{50%{filter:brightness(1.4);box-shadow:0 0 32px #ffb85ba0}}
 
-/* v0.25: CTA narrativo legible incluso en las pantallas con stickers gráficos. */
-.ds025-ending-button,
-#nextRound.ds025-ending-button,
-#primary.ds025-ending-button,
-.overlay.is-result #primary.ds025-ending-button,
-.overlay.ds-result-mode #primary.ds025-ending-button {
-  display:flex!important;align-items:center!important;justify-content:center!important;
-  width:78cqw!important;max-width:90%!important;height:14cqw!important;min-height:44px!important;
-  margin:0 auto!important;padding:0 3cqw!important;
-  background:#310c08!important;background-image:linear-gradient(180deg,#64200f,#220907 65%,#41140b)!important;
-  border:2px solid #f1bd62!important;border-radius:10px!important;
-  box-shadow:inset 0 0 0 2px #8d4e22,0 0 15px #e6a14c77!important;
-  color:#ffe2a3!important;-webkit-text-fill-color:#ffe2a3!important;
-  font-family:Georgia,'Times New Roman',serif!important;font-size:4.2cqw!important;
-  font-weight:800!important;line-height:1.1!important;letter-spacing:.03em!important;
-  text-shadow:0 1px 3px #100300!important;text-align:center!important;
-  opacity:1!important;visibility:visible!important;overflow:visible!important;
-  position:relative!important;z-index:11!important;
-  filter:none!important;animation:ds025EndingPulse 2.3s ease-in-out infinite!important;
-  cursor:pointer!important;touch-action:manipulation!important;
+
+/* v0.26: CTA final hecho con rótulo real, no con sticker vacío.
+   La pantalla de resultado v0.22 fija font-size:0 en #nextRound: un pseudo-elemento
+   con tipografía explícita evita que las reglas heredadas oculten el texto. */
+#roundSuccess.ds22-result #nextRound.ds026-ending-button,
+#nextRound.ds026-ending-button,
+.overlay.is-result #primary.ds026-ending-button,
+.overlay.ds-result-mode #primary.ds026-ending-button,
+#primary.ds026-ending-button {
+  background:#310c08!important;
+  background-image:linear-gradient(180deg,#64200f 0%,#240907 64%,#4c160a 100%)!important;
+  background-position:center!important;background-size:cover!important;
+  border:2px solid #efb95c!important;
+  border-radius:9px!important;
+  box-shadow:inset 0 0 0 2px #8d4e22,0 0 18px #e6a14c91!important;
+  overflow:visible!important;
+  cursor:pointer!important;
+  animation:ds026EndingGlow 2.4s ease-in-out infinite!important;
 }
-@keyframes ds025EndingPulse {0%,100%{box-shadow:inset 0 0 0 2px #8d4e22,0 0 12px #e6a14c70}50%{box-shadow:inset 0 0 0 2px #b97933,0 0 24px #ffd27bce}}
-.ds025-ending-button:active{filter:brightness(1.2)!important;}
+#roundSuccess.ds22-result #nextRound.ds026-ending-button::after,
+#nextRound.ds026-ending-button::after,
+.overlay.is-result #primary.ds026-ending-button::after,
+.overlay.ds-result-mode #primary.ds026-ending-button::after,
+#primary.ds026-ending-button::after {
+  content:'VER DESENLACE'!important;
+  position:absolute!important;inset:0!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  padding:0 6px!important;
+  font-family:Georgia,'Times New Roman',serif!important;
+  font-size:clamp(15px,4.0cqw,26px)!important;
+  font-style:normal!important;font-weight:800!important;line-height:1.1!important;
+  letter-spacing:.025em!important;white-space:nowrap!important;
+  color:#ffe4a9!important;-webkit-text-fill-color:#ffe4a9!important;
+  text-shadow:0 2px 3px #210400,0 0 9px #f7bd4c8f!important;
+  opacity:1!important;visibility:visible!important;
+  text-align:center!important;pointer-events:none!important;
+  transform:none!important;
+}
+@keyframes ds026EndingGlow {50%{box-shadow:inset 0 0 0 2px #bd8137,0 0 28px #ffcf7abf!important;filter:brightness(1.13)}}
 
 </style>
 </head>
@@ -467,12 +483,12 @@ const dsIndex=1+Math.floor(Math.random()*3);
 dsGrumblin.src=`assets/results/grumblin-${dsSet}-${dsIndex}.png`;
 dsGrumblin.style.animation='none';void dsGrumblin.offsetWidth;dsGrumblin.style.animation='';
 $('roundSuccessText').innerHTML=text;$('nextRound').textContent=nextLabel;$('leaveRound').textContent=leaveLabel;$('nextRound').dataset.ds17Action=/REINTENTAR|INTENTAR/i.test(nextLabel)?'retry':/SIGUIENTE/i.test(nextLabel)?'next':'';
-$('nextRound').classList.toggle('ds17-sticker-button',!!$('nextRound').dataset.ds17Action);$('nextRound').classList.toggle('ds025-ending-button',nextLabel==='VER DESENLACE');
+$('nextRound').classList.toggle('ds17-sticker-button',!!$('nextRound').dataset.ds17Action);$('nextRound').classList.toggle('ds026-ending-button',nextLabel==='VER DESENLACE');
 $('leaveRound').dataset.ds17Action=/SALIR/i.test(leaveLabel)?'exit':'';
 $('leaveRound').classList.toggle('ds17-sticker-button',!!$('leaveRound').dataset.ds17Action);$('leaveRound').hidden=!showLeave;$('nextRound').onclick=nextCb;$('leaveRound').onclick=leaveCb;stage.classList.add('modal-blur');roundSuccess.hidden=false}
 function startRound(){startMusic();stopVoice();stage.classList.remove('intro-blur','modal-blur');overlay.hidden=true;roundSuccess.hidden=true;roundValue.textContent=`${round+1}/3`;const cfg=roundConfigs[round];targets=chooseTargets(cfg.count);litSet=new Set(targets);updateVisible();remaining=cfg.duration;timer.textContent='00:'+String(cfg.duration).padStart(2,'0');timerHud.classList.remove('low');playing=true;startAt=performance.now();nextReigniteAt=startAt+cfg.reigniteEvery*1000;const frame=ts=>{if(!playing)return;const elapsed=(ts-startAt)/1000;remaining=Math.max(0,cfg.duration-elapsed);timer.textContent='00:'+String(Math.ceil(remaining)).padStart(2,'0');timerHud.classList.toggle('low',remaining<=5);if(ts>=nextReigniteAt){reigniteOne();nextReigniteAt+=cfg.reigniteEvery*1000}if(remaining<=0){playTone(180,230,.08,'triangle');playVoice('error');showSplat('¡TIEMPO AGOTADO!','Demasiadas bombillas siguen vivas.<br>El Grumblin exige otro intento.','REINTENTAR RONDA',startRound,'SALIR',goBack,true);return}raf=requestAnimationFrame(frame)};raf=requestAnimationFrame(frame)}
 function reigniteOne(){if(!playing)return;const offTargets=targets.filter(id=>!litSet.has(id));if(!offTargets.length)return;const id=randomFrom(offTargets);litSet.add(id);setLightVisible(id,true);lightsOnCount.textContent=litSet.size;lightEls[id].style.animation='none';void lightEls[id].offsetWidth;lightEls[id].style.animation=''}
-function tapLight(id){if(!playing||!litSet.has(id))return;litSet.delete(id);burstLight(id);setLightVisible(id,false);lightsOnCount.textContent=litSet.size;playBing();if(litSet.size===0){stopGame();winTint.classList.remove('flash');void winTint.offsetWidth;winTint.classList.add('flash');playTone(950,90,.05,'triangle');playVoice('acierto');setTimeout(()=>playTone(1220,120,.05,'triangle'),90);setTimeout(()=>{if(round===2){try{window.parent!==window&&window.parent.postMessage({type:'fechorias:minigame-complete',game:'luces'},'*')}catch(e){}showSplat('RONDA 3 ¡SUPERADA!','La mansión ha quedado a oscuras por fin...<br>Descubre qué ocurrirá con el árbol.','VER DESENLACE',()=>{stopVoice();stopMusic();if(window.parent!==window)window.parent.postMessage({type:'fechorias:narrative-open',game:'luces'},'*');else location.href='../../finales/luces.html?return=../app.html#home';},'SALIR',goBack,true)}else{round++;showSplat(`RONDA ${round}<br>¡SUPERADA!`,'El árbol ha quedado a oscuras...<br>pero el Grumblin ya prepara más bombillas.','SIGUIENTE RONDA',startRound,'SALIR',goBack,true)}},550)}}
+function tapLight(id){if(!playing||!litSet.has(id))return;litSet.delete(id);burstLight(id);setLightVisible(id,false);lightsOnCount.textContent=litSet.size;playBing();if(litSet.size===0){stopGame();winTint.classList.remove('flash');void winTint.offsetWidth;winTint.classList.add('flash');playTone(950,90,.05,'triangle');playVoice('acierto');setTimeout(()=>playTone(1220,120,.05,'triangle'),90);setTimeout(()=>{if(round===2){try{window.parent!==window&&window.parent.postMessage({type:'fechorias:minigame-complete',game:'luces'},'*')}catch(e){}showSplat('RONDA 3 ¡SUPERADA!','La mansión ha quedado a oscuras por fin...<br>Descubre qué ocurrirá con el árbol.','VER DESENLACE',()=>{stopVoice();stopMusic();if(window.parent!==window)window.parent.postMessage({type:'fechorias:narrative-open',game:'luces'},'*');else location.href='../../finales/luces.html?return=../app.html#choose';},'SALIR',goBack,true)}else{round++;showSplat(`RONDA ${round}<br>¡SUPERADA!`,'El árbol ha quedado a oscuras...<br>pero el Grumblin ya prepara más bombillas.','SIGUIENTE RONDA',startRound,'SALIR',goBack,true)}},550)}}
 $('primary').addEventListener('click',()=>primaryAction&&primaryAction());$('secondary').addEventListener('click',()=>secondaryAction&&secondaryAction());$('back').addEventListener('click',goBack);$('exit').addEventListener('click',goBack);
 dialog('<span class="line">El Grumblin ha llenado el árbol<br>¡de luces infernales!</span><span class="line">Apaga las bombillas antes de<br>que vuelvan a encenderse.</span>','EMPEZAR',()=>{round=0;startRound()},'VOLVER A FECHORÍAS',goBack,'');
 })();
