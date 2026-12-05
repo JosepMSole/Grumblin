@@ -22,8 +22,8 @@
 #overlay.ds-intro-mode .ds-intro-grumblin{display:block}
 #overlay.ds-intro-mode .dialog{z-index:3}
 #overlay.ds-intro-mode #primary,#overlay.ds-intro-mode #secondary{display:block!important;flex-shrink:0;width:80%;height:12.8cqw;min-height:0;margin:1.2% auto;border:0!important;border-radius:0!important;background-color:transparent!important;background-repeat:no-repeat!important;background-size:contain!important;background-position:center!important;box-shadow:none!important;text-shadow:none!important;color:transparent!important;font-size:0!important;line-height:0!important;padding:0!important;overflow:hidden;transition:transform .15s,filter .15s;filter:drop-shadow(0 2px 3px #0009)}
-#overlay.ds-intro-mode #primary{background-image:url('assets/empezar-sticker.png')!important;height:17cqw}
-#overlay.ds-intro-mode #secondary{background-image:url('assets/volver-fechorias-sticker.png')!important;height:12.8cqw}
+#overlay.ds-intro-mode #primary{background-image:url('assets/empezar-sticker.webp')!important;height:17cqw}
+#overlay.ds-intro-mode #secondary{background-image:url('assets/volver-fechorias-sticker.webp')!important;height:12.8cqw}
 #overlay.ds-intro-mode #primary:hover,#overlay.ds-intro-mode #secondary:hover{filter:brightness(1.2) drop-shadow(0 0 7px #ffdd7280)}
 #overlay.ds-intro-mode #primary:active,#overlay.ds-intro-mode #secondary:active{transform:scale(.97)}
 .ds-result-heading.ds-failed{width:170%!important;max-width:none!important;max-height:40%!important;object-fit:contain!important}
@@ -55,9 +55,9 @@
  background-position:center!important;background-size:contain!important;
  filter:drop-shadow(0 0 7px #e9a44566);touch-action:manipulation
 }
-.ds17-sticker-button[data-ds17-action="next"]{background-image:url('assets/results/siguiente-ronda.png')!important}
-.ds17-sticker-button[data-ds17-action="retry"]{background-image:url('assets/results/volver-a-intentar.png')!important}
-.ds17-sticker-button[data-ds17-action="exit"]{background-image:url('assets/results/salir.png')!important}
+.ds17-sticker-button[data-ds17-action="next"]{background-image:url('assets/results/siguiente-ronda.webp')!important}
+.ds17-sticker-button[data-ds17-action="retry"]{background-image:url('assets/results/volver-a-intentar.webp')!important}
+.ds17-sticker-button[data-ds17-action="exit"]{background-image:url('assets/results/salir.webp')!important}
 .ds17-sticker-button:active{transform:scale(.96)}
 .ds17-sticker-button:hover{filter:brightness(1.15) drop-shadow(0 0 10px #f7d17999)}
 @keyframes ds17ButtonShine{0%,100%{filter:brightness(1) drop-shadow(0 0 6px #dca5426e)}50%{filter:brightness(1.22) drop-shadow(0 0 13px #ffe79bb3)}}
@@ -243,7 +243,50 @@
 }
 @keyframes ds026EndingGlow {50%{box-shadow:inset 0 0 0 2px #bd8137,0 0 28px #ffcf7abf!important;filter:brightness(1.13)}}
 
-</style></head><body><main class="stage blurred" id="stage"><div class="scene"><img class="title" src="assets/title.png" alt="El Gran Cambiazo"><div class="hud round" id="round">RONDA 1/3</div><div class="hud timer" id="timer">00:10</div><div class="subtitle" id="subtitle">CAMBIAZOS: <strong>0 / 4</strong></div><div class="board-region"><div class="board" id="board" role="group" aria-label="Regalos"></div></div><div class="message" id="message"></div><img class="instruction" src="assets/instructions.png" alt="Toca cada regalo original y su versión Grumblin"><button class="nav" id="exit" aria-label="Salir">×</button></div><section class="overlay" id="overlay"><img class="ds-intro-grumblin" src="assets/grumblin-intro.png" alt="" aria-hidden="true"><img class="splat" src="assets/splatterbox2.png" alt=""><img class="overlay-sticker" id="boxSticker" src="assets/overlay-title.png" alt="El Gran Cambiazo" hidden><img class="ds-result-grumblin" id="dsResultGrumblin" src="assets/results/grumblin-success-1.png" alt="Grumblin" aria-hidden="true" hidden><img class="ds-result-heading" id="dsResultHeading" src="assets/results/result-success-1.png" alt="Ronda completada" hidden><div class="dialog"><h1 id="dlgTitle">¡EL GRAN CAMBIAZO!</h1><p id="dlgText">Toca primero un
+</style><style id="fix-v128">
+/* v1.28 · VER DESENLACE: un único texto (el del ::after) y la misma caja que Reloj/Luces (55cqw x 6% del lienzo). */
+#overlay.ds-result-mode #primary.ds026-ending-button{
+ position:relative!important;display:block!important;box-sizing:border-box!important;
+ width:55cqw!important;height:10.67cqw!important;min-height:0!important;
+ margin:8.2cqw auto 0!important;padding:0!important;
+ font-size:0!important;line-height:0!important;color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important;
+ border:2px solid #efb95c!important;
+}
+</style>
+<style id="perf-static">/* v1.27 · rendimiento y tacto */
+html{-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+button,a,[role=button],.gamecard,.hitbox,.tap-area{touch-action:manipulation}
+img{-webkit-user-drag:none}
+</style>
+<style id="perf-lite" media="(hover:none),(pointer:coarse),(max-width:820px)">
+@keyframes glow{0%,100%{opacity:1}50%{opacity:.86}}
+@keyframes boardflash{0%,100%{opacity:1}50%{opacity:.86}}
+@keyframes ds17ButtonShine{0%,100%{opacity:1}50%{opacity:.86}}
+@keyframes ds18IntroPulse{
+  0%,100%{transform:translateX(-50%) scale(1);}
+  50%{transform:translateX(-50%) scale(1.03);}
+}
+@keyframes ds20StickerGlow{
+ 0%,100%{transform:translateX(-50%) scale(1);}
+ 50%{transform:translateX(-50%) scale(1.028);}
+}
+@keyframes ds026EndingGlow{0%,100%{opacity:1}50%{opacity:.86}}
+
+/* menos blur / sombras animadas en móvil */
+#choose.transition-to-game.zooming .chooser,#choose.transition-to-game.zooming .topbar,#choose.transition-to-game.zooming .chooseVideo,#minigameHost.entering{filter:none!important}
+#minigameHost,#choose.transition-to-game .chooser,#choose.transition-to-game .topbar,#choose.transition-to-game .chooseVideo{will-change:auto!important}
+.glow,.button-aura{filter:none!important}
+.title-layer,.instructions,.reloj-title-sticker,.luces-title-sticker,.cambiazo-title-sticker,.banquete-title-sticker{will-change:auto!important}
+.stage.intro-blur .scene,.stage.modal-blur .scene,.stage.blurred .scene{filter:none!important;transform:none!important;opacity:.7;transition:opacity .6s ease!important}
+.stage.modal-blur .scene,.stage.intro-blur .scene{opacity:.78}
+.stage.blurred .scene{opacity:.62}
+.stage.dim .background-wrap,.stage.dim .title-plaque,.stage.dim .choices,.stage.dim .plaque-instruction,.stage.dim .hud,.stage.dim .status,.stage.dim .progress{filter:none!important;opacity:.65}
+.status span{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+</style>
+<script>/* v1.27 · modo ligero: móviles/tablets y equipos modestos */
+try{var n=navigator,low=(n.deviceMemory&&n.deviceMemory<=4)||(n.hardwareConcurrency&&n.hardwareConcurrency<=4);
+var s=document.getElementById('perf-lite');if(low&&s)s.media='all';if(low)document.documentElement.classList.add('lite')}catch(e){}</script>
+</head><body><main class="stage blurred" id="stage"><div class="scene"><img class="title" src="assets/title.webp" alt="El Gran Cambiazo"><div class="hud round" id="round">RONDA 1/3</div><div class="hud timer" id="timer">00:10</div><div class="subtitle" id="subtitle">CAMBIAZOS: <strong>0 / 4</strong></div><div class="board-region"><div class="board" id="board" role="group" aria-label="Regalos"></div></div><div class="message" id="message"></div><img class="instruction" src="assets/instructions.webp" alt="Toca cada regalo original y su versión Grumblin"><button class="nav" id="exit" aria-label="Salir">×</button></div><section class="overlay" id="overlay"><img class="ds-intro-grumblin" src="assets/grumblin-intro.webp" alt="" aria-hidden="true"><img class="splat" src="assets/splatterbox2.webp" alt=""><img class="overlay-sticker" id="boxSticker" src="assets/overlay-title.webp" alt="El Gran Cambiazo" hidden><img class="ds-result-grumblin" id="dsResultGrumblin" src="assets/results/grumblin-success-1.webp" alt="Grumblin" aria-hidden="true" hidden><img class="ds-result-heading" id="dsResultHeading" src="assets/results/result-success-1.webp" alt="Ronda completada" hidden><div class="dialog"><h1 id="dlgTitle">¡EL GRAN CAMBIAZO!</h1><p id="dlgText">Toca primero un
 regalo original
 y luego su versión Grumblin
 para cambiarlos.</p><button id="primary">EMPEZAR</button><button class="secondary" id="secondary">VOLVER A FECHORÍAS</button></div></section></main>
@@ -297,17 +340,17 @@ overlay.classList.toggle('ds-result-mode',dsResult);overlay.classList.toggle('ds
 if(dsResult){secondary.dataset.ds17Action='exit';secondary.classList.add('ds17-sticker-button');}
 if(dsResult){
 const dsRound=opts.resultRound||level+1;
-dsHeading.src=dsFailure?'assets/results/result-fail.png':`assets/results/result-success-${dsRound}.png`;
+dsHeading.src=dsFailure?'assets/results/result-fail.webp':`assets/results/result-success-${dsRound}.webp`;
 dsHeading.classList.toggle('ds-failed',dsFailure);dsHeading.alt=dsFailure?'Has fallado':`Ronda ${dsRound} completada`;
-dsGrumblin.src=`assets/results/grumblin-${dsFailure?'fail':'success'}-${1+Math.floor(Math.random()*3)}.png`;
+dsGrumblin.src=`assets/results/grumblin-${dsFailure?'fail':'success'}-${1+Math.floor(Math.random()*3)}.webp`;
 dsGrumblin.style.animation='none';void dsGrumblin.offsetWidth;dsGrumblin.style.animation='';
 }
 boxSticker.hidden=dsResult||!opts.showSticker;$('dlgTitle').hidden=!!opts.showSticker;overlay.classList.toggle('has-sticker',!!opts.showSticker);overlay.hidden=false}
 function hideDialog(){overlay.hidden=true;stage.classList.remove('blurred')}
-function leave(){running=false;cancelAnimationFrame(raf);stopVoice();music.pause();if(window.parent!==window){window.parent.postMessage({type:'fechorias:minigame-exit',game:'cambiazo'},'*')}else if(history.length>1){history.back()}else{showDialog('FECHORÍAS NAVIDEÑAS','Abre Fechorías Navideñas para elegir otro juego.',()=>startRound(0),'VOLVER A JUGAR','REINICIAR');secondary.onclick=()=>startRound(0)}}
+function leave(){running=false;cancelAnimationFrame(raf);stopVoice();music.pause();if(window.parent!==window){window.parent.postMessage({type:'fechorias:minigame-exit',game:'cambiazo'},'*')}else{location.replace('../../app.html#choose')}}
 function emitCompletion(){if(window.parent!==window)window.parent.postMessage({type:'fechorias:minigame-complete',game:'cambiazo'},'*')}
 function pack(levelData){const total=levelData.grid*levelData.grid;const slots=shuffle(Array.from({length:total},(_,i)=>i));const ids=shuffle(Array.from({length:levelData.pairs},(_,i)=>i%5+1));const active=shuffle(ids.flatMap((id,pair)=>[{id,pair,variant:'original'},{id,pair,variant:'grumblin'}]));const fillersNeeded=Math.max(0,total-active.length);const fillers=Array.from({length:fillersNeeded},(_,i)=>({variant:'grey',greyId:FILLERS[i%FILLERS.length],pair:-1,id:0}));return shuffle(active.concat(fillers)).map((card,i)=>({...card,slot:slots[i]}))}
-function startRound(index){stopVoice();startMusic();level=index;matched=0;selection=null;wrongLock=false;const cfg=LEVELS[level];board.innerHTML='';board.style.setProperty('--n',cfg.grid);$('round').textContent=`RONDA ${level+1}/3`;$('message').textContent='';subtitle.innerHTML=`CAMBIAZOS: <strong>${matched} / ${cfg.pairs}</strong>`;for(const c of pack(cfg)){const btn=document.createElement('button');btn.type='button';btn.className='gift'+(c.variant==='grey'?' filler':'');btn.style.gridColumn=`${c.slot%cfg.grid+1}`;btn.style.gridRow=`${Math.floor(c.slot/cfg.grid)+1}`;if(c.variant==='grey'){btn.setAttribute('aria-hidden','true');btn.tabIndex=-1;btn.style.pointerEvents='none'}else{btn.setAttribute('aria-label',`Regalo ${c.id} ${c.variant==='original'?'original':'Grumblin'}`);btn.dataset.pair=c.pair;btn.dataset.id=c.id;btn.dataset.variant=c.variant;btn.addEventListener('click',()=>choose(btn))}const img=new Image();img.src=c.variant==='grey'?`assets/gifts/gift_grey_${String(c.greyId).padStart(2,'0')}.png`:`assets/gifts/gift_${String(c.id).padStart(2,'0')}_${c.variant}.png`;img.alt='';btn.append(img);board.append(btn)}hideDialog();running=true;deadline=performance.now()+cfg.seconds*1000;tick()}
+function startRound(index){stopVoice();startMusic();level=index;matched=0;selection=null;wrongLock=false;const cfg=LEVELS[level];board.innerHTML='';board.style.setProperty('--n',cfg.grid);$('round').textContent=`RONDA ${level+1}/3`;$('message').textContent='';subtitle.innerHTML=`CAMBIAZOS: <strong>${matched} / ${cfg.pairs}</strong>`;for(const c of pack(cfg)){const btn=document.createElement('button');btn.type='button';btn.className='gift'+(c.variant==='grey'?' filler':'');btn.style.gridColumn=`${c.slot%cfg.grid+1}`;btn.style.gridRow=`${Math.floor(c.slot/cfg.grid)+1}`;if(c.variant==='grey'){btn.setAttribute('aria-hidden','true');btn.tabIndex=-1;btn.style.pointerEvents='none'}else{btn.setAttribute('aria-label',`Regalo ${c.id} ${c.variant==='original'?'original':'Grumblin'}`);btn.dataset.pair=c.pair;btn.dataset.id=c.id;btn.dataset.variant=c.variant;btn.addEventListener('click',()=>choose(btn))}const img=new Image();img.src=c.variant==='grey'?`assets/gifts/gift_grey_${String(c.greyId).padStart(2,'0')}.webp`:`assets/gifts/gift_${String(c.id).padStart(2,'0')}_${c.variant}.webp`;img.alt='';btn.append(img);board.append(btn)}hideDialog();running=true;deadline=performance.now()+cfg.seconds*1000;tick()}
 function makeSpark(x,y,cls=''){const s=document.createElement('span');s.className='spark '+cls;s.style.left=x/board.offsetWidth*100+'%';s.style.top=y/board.offsetHeight*100+'%';board.append(s);setTimeout(()=>s.remove(),950)}
 function flashPair(a,b){board.classList.remove('flash');void board.offsetWidth;board.classList.add('flash');for(const el of [a,b]){const x=el.offsetLeft+el.offsetWidth/2,y=el.offsetTop+el.offsetHeight/2;makeSpark(x,y,'');makeSpark(x,y,'spark2');el.classList.add('success');setTimeout(()=>el.classList.remove('success'),240)}}
 function choose(el){if(!running||wrongLock||el.classList.contains('matched')||el.classList.contains('filler'))return;if(!selection){if(el.dataset.variant!=='original'){el.classList.add('wrong');$('message').textContent='¡PRIMERO EL ORIGINAL!';sound('bad');setTimeout(()=>el.classList.remove('wrong'),330);return}selection=el;el.classList.add('selected');$('message').textContent='AHORA ELIGE SU VERSIÓN GRUMBLIN';sound('tap');return}if(selection===el){selection.classList.remove('selected');selection=null;$('message').textContent='';return}if(el.dataset.variant==='grumblin'&&el.dataset.id===selection.dataset.id){const first=selection;first.classList.remove('selected');selection=null;sound('good');flashPair(first,el);$('message').textContent='¡CAMBIAZO REALIZADO!';setTimeout(()=>{first.classList.add('matched');el.classList.add('matched');},210);matched++;subtitle.innerHTML=`CAMBIAZOS: <strong>${matched} / ${LEVELS[level].pairs}</strong>`;if(matched===LEVELS[level].pairs){running=false;cancelAnimationFrame(raf);effect('ding');setTimeout(()=>{if(level===2){emitCompletion();showDialog('¡FECHORÍA COMPLETADA!','Los regalos han sido sustituidos. Descubre qué contienen realmente.',()=>{stopVoice();music.pause();if(window.parent!==window)window.parent.postMessage({type:'fechorias:narrative-open',game:'cambiazo'},'*');else location.href='../../finales/cambiazo.html?return=../app.html#choose';},'VER DESENLACE','SALIR',{resultType:'success',resultRound:3});say('acierto')}else{showDialog(`¡RONDA ${level+1} SUPERADA!`,'El Grumblin se frota las manos...\n¡Aún quedan regalos por corromper!',()=>startRound(level+1),'SIGUIENTE RONDA','VOLVER A FECHORÍAS',{resultType:'success',resultRound:level+1});say('acierto')}} ,620)}return}wrongLock=true;el.classList.add('wrong');selection.classList.add('wrong');sound('bad');$('message').textContent='¡NO ES SU PAREJA!';const old=selection;setTimeout(()=>{old.classList.remove('selected','wrong');el.classList.remove('wrong');selection=null;wrongLock=false},330)}

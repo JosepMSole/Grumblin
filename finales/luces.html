@@ -5,8 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#170705">
 <title>Las Luces Infernales · Final 2 · v1 · Fechorías Navideñas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&display=swap"></noscript>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&display=swap');
+
 :root{color-scheme:dark;--gold:#e9bc6d;--pale:#fff0ce;--wine:#210906;--w:min(100vw,56.25dvh);font-family:Georgia,'Times New Roman',serif}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#080303;color:var(--pale)}
 body{display:flex;align-items:center;justify-content:center;isolation:isolate}
@@ -47,6 +50,29 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 @media (min-width:620px){.story{border-left:1px solid #8a502d;border-right:1px solid #8a502d}.reading p{font-size:clamp(18px,2.5dvh,22px)}}
 @media (prefers-reduced-motion:reduce){.scene.active{animation:none}.next{animation:none}}
 </style>
+<style id="perf-static">/* v1.27 · rendimiento y tacto */
+html{-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+button,a,[role=button],.gamecard,.hitbox,.tap-area{touch-action:manipulation}
+img{-webkit-user-drag:none}
+</style>
+<style id="perf-lite" media="(hover:none),(pointer:coarse),(max-width:820px)">
+@keyframes button-glow{0%,100%{opacity:1}50%{opacity:.86}}
+
+/* menos blur / sombras animadas en móvil */
+#choose.transition-to-game.zooming .chooser,#choose.transition-to-game.zooming .topbar,#choose.transition-to-game.zooming .chooseVideo,#minigameHost.entering{filter:none!important}
+#minigameHost,#choose.transition-to-game .chooser,#choose.transition-to-game .topbar,#choose.transition-to-game .chooseVideo{will-change:auto!important}
+.glow,.button-aura{filter:none!important}
+.title-layer,.instructions,.reloj-title-sticker,.luces-title-sticker,.cambiazo-title-sticker,.banquete-title-sticker{will-change:auto!important}
+.stage.intro-blur .scene,.stage.modal-blur .scene,.stage.blurred .scene{filter:none!important;transform:none!important}
+.stage.dim .background-wrap,.stage.dim .title-plaque,.stage.dim .choices,.stage.dim .plaque-instruction,.stage.dim .hud,.stage.dim .status,.stage.dim .progress{filter:none!important}
+.status span{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+
+body::before{display:none!important}
+.scene.active,.scene.leaving{filter:none!important}
+</style>
+<script>/* v1.27 · modo ligero: móviles/tablets y equipos modestos */
+try{var n=navigator,low=(n.deviceMemory&&n.deviceMemory<=4)||(n.hardwareConcurrency&&n.hardwareConcurrency<=4);
+var s=document.getElementById('perf-lite');if(low&&s)s.media='all';if(low)document.documentElement.classList.add('lite')}catch(e){}</script>
 </head>
 <body>
 <main class="story" aria-label="Las Luces Infernales, final narrativo en cuatro escenas" id="story">

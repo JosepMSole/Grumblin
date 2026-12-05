@@ -1,3 +1,23 @@
+FECHORÍAS NAVIDEÑAS v1.28 · Ajustes
+
+- VOLVER A FECHORÍAS: la salida es ahora idéntica en los cuatro minijuegos. Dentro de la app avisa al menú; si el juego se abre suelto (sin iframe) lleva siempre a app.html#choose. Antes Luces, Cambiazo y Banquete usaban history.back() (volvían a la página anterior del navegador o mostraban un aviso) y Luces apuntaba a #fechorias.
+- Al salir de un minijuego se descarga el iframe (about:blank) en lugar de dejar el juego vivo en segundo plano.
+- EL GRAN CAMBIAZO · VER DESENLACE: se veían dos textos superpuestos (el del botón y el de su capa decorativa). Ahora solo uno, y la caja es igual que en Reloj y Luces.
+- EL BANQUETE IMPOSIBLE · VER DESENLACE: caja igualada a la de los otros minijuegos (mismo tamaño, borde dorado y resplandor).
+- Versión visible en HOME: v1.28 (el aviso "¡Eh, tú!" volverá a mostrarse una vez).
+
+FECHORÍAS NAVIDEÑAS v1.27 · Optimización de rendimiento (móvil)
+
+- Imágenes: todos los PNG pasan a WebP (con transparencia) y se reducen al tamaño real en pantalla. De ~129 MB a ~13 MB.
+- Música de fondo recomprimida a 112 kbps (de ~190). Vídeo de fondo del Reloj reducido a 720x1280 (antes 940x1672), igual que Luces y Banquete.
+- En móviles/tablets (y equipos modestos) las animaciones de filter/box-shadow se sustituyen por versiones de opacidad, y se eliminan los desenfoques sobre vídeo/escena; el oscurecimiento de diálogos se hace por opacidad. En escritorio se conserva el aspecto original.
+- Los vídeos del menú se pausan mientras juegas y al pasar la app a segundo plano.
+- Los efectos de sonido del Reloj reutilizan un audio precargado.
+- Finales: Google Fonts deja de bloquear el renderizado.
+- Eliminada la petición a assets/intro.webm (no existía).
+- Tacto: touch-action: manipulation, sin resaltado al tocar, sin rebote de scroll.
+- Versión visible en HOME: v1.27 (el aviso "¡Eh, tú!" volverá a mostrarse una vez).
+
 FECHORÍAS NAVIDEÑAS v0.19 · Disturbing Stories
 
 Partiendo íntegramente de v0.14.
