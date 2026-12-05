@@ -148,7 +148,7 @@ els.next.addEventListener('click',()=>{
 // En la vista previa autónoma, sin app contenedora, vuelve a reproducir el final.
 function returnToFechorias(){
   if(window.parent!==window){
-    try{window.parent.postMessage({type:'fechorias:narrative-exit',game:FINAL_GAME},location.origin==='null'?'*':location.origin);return;}catch(e){}
+    try{window.parent.postMessage({type:'fechorias:narrative-exit',game:FINAL_GAME},'*');window.setTimeout(()=>{try{top.location.replace('../app.html?r='+Date.now()+'#choose')}catch(e){location.replace('../app.html#choose')}},1800);return;}catch(e){}
   }
 
   const configured=new URLSearchParams(location.search).get('return');

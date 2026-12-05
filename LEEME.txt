@@ -1,3 +1,13 @@
+FECHORÍAS NAVIDEÑAS v1.29 · Ajustes
+
+- Salida a prueba de fallos (VOLVER A FECHORÍAS de los finales, SALIR, VOLVER A FECHORÍAS de los diálogos y la ×):
+  · El menú acepta siempre el aviso de salida que llega del juego o del final, aunque su estado interno esté desfasado.
+  · Si el cierre animado se atasca, un temporizador de seguridad (2,5 s) lo fuerza.
+  · Si el aviso no llega al menú, el propio juego o final recarga app.html#choose al cabo de 1,8 s, así que siempre se puede volver.
+  · Los finales envían el aviso con destino '*' en vez de location.origin.
+- LAS LUCES INFERNALES · Ronda 3: de 20 s a 24 s (+4 s).
+- Versión visible en HOME: v1.29 (el aviso "¡Eh, tú!" volverá a mostrarse una vez).
+
 FECHORÍAS NAVIDEÑAS v1.28 · Ajustes
 
 - VOLVER A FECHORÍAS: la salida es ahora idéntica en los cuatro minijuegos. Dentro de la app avisa al menú; si el juego se abre suelto (sin iframe) lleva siempre a app.html#choose. Antes Luces, Cambiazo y Banquete usaban history.back() (volvían a la página anterior del navegador o mostraban un aviso) y Luces apuntaba a #fechorias.

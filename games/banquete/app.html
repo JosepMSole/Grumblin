@@ -563,7 +563,7 @@ a la olla en el mismo orden.</p>
  }
  function exit(){
   phase='exit'; cancelAnimationFrame(raf); stopVoice(); stopTictac(); stopMusic();
-  if(window.parent!==window){ try{ window.parent.postMessage({type:'fechorias:minigame-exit',game:'banquete'},'*'); return; }catch(e){} }
+  if(window.parent!==window){ try{ window.parent.postMessage({type:'fechorias:minigame-exit',game:'banquete'},'*'); window.setTimeout(()=>{try{top.location.replace('../../app.html?r='+Date.now()+'#choose')}catch(e){location.replace('../../app.html#choose')}},1800); return; }catch(e){} }
   location.replace('../../app.html#choose');
  }
  $('exit').addEventListener('click',exit);

@@ -489,7 +489,7 @@ function burstLight(id){
  lightsMount.appendChild(effect);effect.addEventListener('animationend',()=>effect.remove(),{once:true});
 }
 
-const roundConfigs=[{count:10,duration:24,reigniteEvery:1.35},{count:15,duration:22,reigniteEvery:.95},{count:20,duration:20,reigniteEvery:.70}];
+const roundConfigs=[{count:10,duration:24,reigniteEvery:1.35},{count:15,duration:22,reigniteEvery:.95},{count:20,duration:24,reigniteEvery:.70}];
 const lightBoxes={1:[41.658,19.617,15.197,9.270],2:[51.541,23.385,15.515,10.108],3:[29.118,25.000,12.752,10.586],4:[37.301,27.990,14.984,11.364],5:[22.210,31.400,13.815,9.270],6:[55.154,31.579,14.984,9.749],7:[30.499,35.586,11.796,9.629],8:[18.704,37.679,9.671,8.074],9:[67.056,37.440,14.346,10.227],10:[41.977,40.610,18.172,13.038],11:[9.564,44.199,16.153,10.287],12:[75.983,45.993,16.366,10.526],13:[64.187,48.684,12.859,9.270],14:[32.412,52.213,13.284,10.407],15:[9.671,56.699,10.840,6.878],16:[72.795,57.835,12.752,6.818],17:[14.453,58.074,20.191,11.842],18:[54.198,63.517,17.322,11.663],19:[82.359,63.098,12.009,10.048],20:[88.204,63.816,11.796,10.646],21:[33.794,67.165,17.003,11.543],22:[2.232,68.600,12.221,7.117],23:[17.216,70.754,10.840,7.177],24:[60.893,69.617,19.022,13.337],25:[84.697,74.522,13.071,8.612]};
 const lightEls=[];const hitEls=[];
 for(let i=1;i<=25;i++){
@@ -504,7 +504,7 @@ function updateVisible(){for(let i=1;i<=25;i++)setLightVisible(i,litSet.has(i));
 function chooseTargets(count){const pool=shuffle(Array.from({length:25},(_,i)=>i+1));return pool.slice(0,count)}
 function playTone(freq=760,ms=85,vol=.05,type='sine'){try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;const ctx=playTone.ctx||(playTone.ctx=new AC());if(ctx.state==='suspended')ctx.resume();const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type=type;osc.frequency.setValueAtTime(freq,ctx.currentTime);gain.gain.setValueAtTime(vol,ctx.currentTime);gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+ms/1000);osc.connect(gain);gain.connect(ctx.destination);osc.start();osc.stop(ctx.currentTime+ms/1000)}catch(e){}}
 function stopGame(){playing=false;cancelAnimationFrame(raf)}
-function goBack(){stopGame();bing.pause();stopVoice();stopMusic();if(window.parent!==window){try{window.parent.postMessage({type:'fechorias:minigame-exit',game:'luces'},'*');return}catch(e){}}location.replace('../../app.html#choose')}
+function goBack(){stopGame();bing.pause();stopVoice();stopMusic();if(window.parent!==window){try{window.parent.postMessage({type:'fechorias:minigame-exit',game:'luces'},'*');window.setTimeout(()=>{try{top.location.replace('../../app.html?r='+Date.now()+'#choose')}catch(e){location.replace('../../app.html#choose')}},1800);return}catch(e){}}location.replace('../../app.html#choose')}
 function dialog(text,primaryLabel,onPrimary,secondaryLabel,onSecondary,foot=''){stopGame();roundSuccess.hidden=true;$('dialogText').innerHTML=text;$('primary').textContent=primaryLabel;$('secondary').textContent=secondaryLabel;overlay.classList.toggle('ds-intro-mode',primaryLabel==='EMPEZAR');$('dialogFoot').innerHTML=foot;primaryAction=onPrimary;secondaryAction=onSecondary;stage.classList.add('modal-blur');overlay.hidden=false}
 function showSplat(title,text,nextLabel,nextCb,leaveLabel='SALIR',leaveCb=goBack,showLeave=true){stopGame();overlay.hidden=true;$('roundSuccessTitle').innerHTML=title;
 const dsFailed=/TIEMPO|AGOTADO|FALLAD/i.test(title);
